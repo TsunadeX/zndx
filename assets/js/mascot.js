@@ -1,20 +1,27 @@
-/* Lazy loader for the "More soon." 3D mascot: loads the Three.js bundle only when the block gets close. */
+/* Lazy loader for the 3D mascots ([data-mascot]): loads the Three.js bundle only when a stage gets close. */
 (() => {
-  const stage = document.querySelector('[data-mascot]');
-  if (!stage) return;
+  const stages = [...document.querySelectorAll('[data-mascot]')];
+  if (!stages.length) return;
   const gl = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } })();
-  if (!gl || !('IntersectionObserver' in window)) { stage.classList.add('mascot--off'); return; }
+  const off = () => stages.forEach(s => s.classList.add('mascot--off'));
+  if (!gl || !('IntersectionObserver' in window)) return off();
   const me = document.currentScript && document.currentScript.src;
   const v = me && me.includes('?') ? me.slice(me.indexOf('?')) : '';
-  let started = false;
-  const io = new IntersectionObserver(es => {
-    if (started || !es.some(e => e.isIntersecting)) return;
-    started = true; io.disconnect();
+  let lib = null;
+  const load = () => lib || (lib = new Promise((res, rej) => {
     const s = document.createElement('script');
     s.src = 'assets/js/mascot-3d.js' + v; s.async = true;
-    s.onload = () => { try { window.RAR86GMascot.init(stage); } catch (e) { stage.classList.add('mascot--off'); } };
-    s.onerror = () => stage.classList.add('mascot--off');
+    s.onload = () => window.RAR86GMascot ? res(window.RAR86GMascot) : rej(); s.onerror = rej;
     document.body.appendChild(s);
-  }, { rootMargin: '600px 0px' });
-  io.observe(stage);
+  }));
+  const go = () => {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      load().then(M => { try { M.init(e.target); } catch (err) { e.target.classList.add('mascot--off'); } }, () => e.target.classList.add('mascot--off'));
+    }), { rootMargin: '400px 0px' });
+    stages.forEach(s => io.observe(s));
+  };
+  // let the intro animation finish first
+  if (document.readyState === 'complete') setTimeout(go, 1200); else addEventListener('load', () => setTimeout(go, 1200));
 })();

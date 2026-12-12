@@ -250,3 +250,28 @@ html.has-cur,html.has-cur *{cursor:none!important}
   .dl__item{grid-template-columns:40px minmax(0,1fr) 100px 70px auto}
   .dl__item > .dl__meta:nth-of-type(3){display:none}
 }
+
+/* ---------- REALM: welcome section with topo title + 3D mascot (assets/js/realm.js, mascot.js) ---------- */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.realm{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden;scroll-snap-align:start;
+  padding:calc(var(--nav-h) + 4vh) clamp(20px,6vw,96px) 8vh;background:var(--void)}
+.realm__scene{position:absolute;inset:0;z-index:0}
+.realm__scene canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.2s var(--ease)}
+.realm__scene.mascot--on canvas{opacity:1}
+.realm::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(90deg,rgba(3,3,3,.9) 0%,rgba(3,3,3,.6) 36%,rgba(3,3,3,0) 60%),
+             linear-gradient(180deg,var(--void) 0%,rgba(3,3,3,0) 18%,rgba(3,3,3,0) 82%,var(--void) 100%)}
+.realm__inner{position:relative;z-index:2;width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4vw;align-items:center}
+.realm__text{max-width:640px}
+.realm__title{margin:0 0 28px;line-height:0}
+.realm__title canvas{display:block;width:100%;opacity:0;transform:translateY(16px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.realm__title canvas.on{opacity:1;transform:none}
+.realm__lead{color:rgba(242,239,232,.7);max-width:440px;font-size:clamp(15px,1.2vw,17px)}
+.realm__spot{height:min(72vh,640px);pointer-events:none}
+@media (max-width:900px){
+  .realm{display:block;padding-top:calc(var(--nav-h) + 6vh);padding-bottom:4vh}
+  .realm::after{background:linear-gradient(180deg,var(--void) 0%,rgba(3,3,3,.6) 10%,rgba(3,3,3,.35) 40%,rgba(3,3,3,0) 55%,rgba(3,3,3,0) 90%,var(--void) 100%)}
+  .realm__inner{grid-template-columns:1fr;gap:2vh}
+  .realm__spot{height:min(100vw,460px)}
+}
+@media (prefers-reduced-motion:reduce){.realm__title canvas{transition:none;transform:none}}
