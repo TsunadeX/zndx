@@ -183,12 +183,12 @@ body.is-loading .nav{opacity:0;transform:translateY(-100%)}
 .dl__filters button{font-family:var(--f-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;background:none;color:var(--stone);border:1px solid var(--line);padding:8px 14px;cursor:pointer;transition:.3s}
 .dl__filters button.active,.dl__filters button:hover{color:var(--washi);border-color:var(--washi)}
 .dl__list{list-style:none;border-top:1px solid var(--line)}
-.dl__item{display:grid;grid-template-columns:60px 1.4fr 1fr 120px 100px auto;gap:20px;align-items:center;padding:26px 0;border-bottom:1px solid var(--line);position:relative;transition:padding .4s var(--ease)}
+.dl__item{display:grid;grid-template-columns:48px minmax(0,1fr) 110px 100px 70px auto;gap:20px;align-items:center;padding:26px 0;border-bottom:1px solid var(--line);position:relative;transition:padding .4s var(--ease)}
 .dl__item::before{content:"";position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,rgba(255,74,61,.08),transparent);transition:width .5s var(--ease)}
 .dl__item:hover::before{width:100%}
 .dl__item:hover{padding-left:12px}
 .dl__idx{font-family:var(--f-mono);font-size:12px;color:var(--signal)}
-.dl__name{font-family:var(--f-display);font-size:22px;text-transform:uppercase;font-weight:600}
+.dl__name{font-family:var(--f-display);font-size:clamp(18px,1.6vw,22px);line-height:1.2;text-transform:uppercase;font-weight:600}
 .dl__name small{display:block;font-family:var(--f-body);font-size:13px;text-transform:none;color:var(--stone);font-weight:400}
 .dl__meta{font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(242,239,232,.55)}
 .dl__item.hide{display:none}
@@ -236,3 +236,8 @@ html.has-cur,html.has-cur *{cursor:none!important}
 .soon__box p b{color:var(--washi);font-weight:500}
 @keyframes soonIn{from{opacity:0}}
 @keyframes soonUp{from{opacity:0;transform:translateY(24px)}}
+
+@media (max-width:1200px) and (min-width:901px){
+  .dl__item{grid-template-columns:40px minmax(0,1fr) 100px 70px auto}
+  .dl__item > .dl__meta:nth-of-type(3){display:none}
+}
