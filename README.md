@@ -14,6 +14,8 @@ Statische Seite, kein Build-Schritt nötig.
 - `downloads.html` – Downloads mit Filter
 - `assets/css/style.css`, `assets/js/main.js` – Styles und Animationen
 - `assets/css/root86.css`, `assets/js/root86.js` – ROOT86-Showcase (simulierte Daten, 5 Fenster)
+- `assets/js/realm.js` – Abschnitt „Welcome to RAR86G realm“: Titel mit fließender Topografie (Logo-Pfad unverändert)
+- `assets/js/mascot.js` + `mascot-3d.js` – 3D-Maskottchen (Realm + More soon), Quelle in `tools/mascot/`
 - `assets/js/cursor.js` – eigener Cursor (nur mit Maus, auf Touch-Geräten aus)
 - `assets/img/` – Logo (1:1 aus dem Original vektorisiert, nicht neu gezeichnet)
 - `assets/downloads/` – Dateien, die auf der Downloads-Seite angeboten werden
