@@ -90,9 +90,9 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
     ctx.clearRect(0, 0, W, H);
-    // base: warm paper -> ember gradient
+    // base: light -> mid gray gradient
     const g = ctx.createLinearGradient(0, 0, W * 0.6, H);
-    g.addColorStop(0, '#F2EFE8'); g.addColorStop(0.55, '#e9d9d2'); g.addColorStop(1, '#ff8a7d');
+    g.addColorStop(0, '#F2F2F3'); g.addColorStop(0.55, '#cfcfd3'); g.addColorStop(1, '#8e8e95');
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
     // thick flowing contour bands
     sample(t);
@@ -100,7 +100,7 @@
     ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     LEVELS.forEach((lv, n) => {
       contourPath(lv);
-      if (n % 3 === 1) { ctx.strokeStyle = flash ? `rgba(255,${74 + 120 * flash | 0},${61 + 120 * flash | 0},1)` : '#FF4A3D'; ctx.lineWidth = thick * 0.8; }
+      if (n % 3 === 1) { ctx.strokeStyle = flash ? `rgba(${90 + 150 * flash | 0},${90 + 150 * flash | 0},${98 + 150 * flash | 0},1)` : '#5a5a62'; ctx.lineWidth = thick * 0.8; }
       else { ctx.strokeStyle = '#0b0807'; ctx.lineWidth = n % 3 ? thin : thick; }
       ctx.stroke();
     });
