@@ -1,12 +1,12 @@
 /* RAR86G mascot — original creature (own design), procedural Three.js.
    Two scenes:
      mode "card"  : "More soon." block — sits, types, slowly rotates, wireframe + code-rain sweep
-     mode "realm" : "Welcome to the RAR86G realm" — kicks its legs, hops left/right, leans; magic environment
-                    (flowing wireframe terrain, rune circle, floating sparks + glyphs) with a wireframe wave every few seconds
+     mode "realm" : "Welcome to the RAR86G realm" — runs along a path (laptop in hand) while the
+                    runs on a tiny dark-gray planet that keeps rolling under it; wireframe flow every few seconds
    Build: tools/mascot/build.sh  ->  assets/js/mascot-3d.js (IIFE, three bundled + tree-shaken) */
 import {
   WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, Plane, Vector3, Color, Fog,
-  SphereGeometry, ConeGeometry, CapsuleGeometry, BoxGeometry, PlaneGeometry, CylinderGeometry, RingGeometry, CircleGeometry, BufferGeometry, Float32BufferAttribute, BufferAttribute,
+  SphereGeometry, IcosahedronGeometry, DodecahedronGeometry, OctahedronGeometry, ConeGeometry, CapsuleGeometry, BoxGeometry, PlaneGeometry, CylinderGeometry, RingGeometry, CircleGeometry, BufferGeometry, Float32BufferAttribute, BufferAttribute,
   MeshStandardMaterial, MeshBasicMaterial, PointsMaterial, Points, Sprite, SpriteMaterial, CanvasTexture, SRGBColorSpace, RepeatWrapping,
   HemisphereLight, DirectionalLight, PointLight, AdditiveBlending, DoubleSide
 } from 'three';
@@ -160,27 +160,27 @@ function buildCreature(stage, planeSolid, planeWire) {
     glow.intensity = 1.4 + Math.sin(t * 13) * 0.08 + Math.random() * 0.1;
     scrT += dt; if (scrT > 0.1 || dt === 0) { scrT = 0; drawScreen(title); }
   }
-  return { rig, legs, wires, wireMat, animate };
+  return { rig, legs, arms, laptop, glow, wires, wireMat, animate };
 }
 
 /* =================================================================== sweep (wireframe + code rain) */
-function glyphRainTexture() {
+function glyphRainTexture(head = 'rgba(255,220,210,', trail = 'rgba(255,74,61,') {
   const gc = canvas(256, 512), gx = gc.getContext('2d');
   gx.fillStyle = '#000'; gx.fillRect(0, 0, 256, 512); gx.font = 'bold 15px monospace'; gx.textBaseline = 'top';
   for (let c = 0; c < 16; c++) { if (Math.random() < 0.3) continue; const len = 8 + ((Math.random() * 22) | 0), y0 = (Math.random() * 32) | 0;
-    for (let k = 0; k < len; k++) { const a = k === len - 1 ? 1 : 0.15 + 0.6 * (k / len); gx.fillStyle = k === len - 1 ? `rgba(255,220,210,${a})` : `rgba(255,74,61,${a})`; gx.fillText(rnd(GLYPHS), c * 16, ((y0 + k) % 32) * 16); } }
+    for (let k = 0; k < len; k++) { const a = k === len - 1 ? 1 : 0.15 + 0.6 * (k / len); gx.fillStyle = k === len - 1 ? `${head}${a})` : `${trail}${a})`; gx.fillText(rnd(GLYPHS), c * 16, ((y0 + k) % 32) * 16); } }
   const t = new CanvasTexture(gc); t.wrapS = t.wrapT = RepeatWrapping; return t;
 }
-function buildSweep(parent, creature, planeSolid, planeWire, { Y0 = -0.05, Y1 = 2.25, radius = 1.25 } = {}) {
+function buildSweep(parent, creature, planeSolid, planeWire, { Y0 = -0.05, Y1 = 2.25, radius = 1.25, gray = false } = {}) {
   const g = new Group(); parent.add(g);
-  const rainTex = glyphRainTexture(); rainTex.repeat.set(4, 1.2);
+  const rainTex = gray ? glyphRainTexture('rgba(245,245,245,', 'rgba(150,150,155,') : glyphRainTexture(); rainTex.repeat.set(4, 1.2);
   const rainMat = new MeshBasicMaterial({ map: rainTex, transparent: true, opacity: 0, blending: AdditiveBlending, depthWrite: false, side: DoubleSide, fog: false });
   const rain = new Mesh(new CylinderGeometry(radius, radius, 2.8, 28, 1, true), rainMat); rain.position.y = 1.35; g.add(rain);
   const rainTex2 = rainTex.clone(); rainTex2.repeat.set(3, 0.9); rainTex2.needsUpdate = true;
   const rainMat2 = rainMat.clone(); rainMat2.map = rainTex2;
   const rain2 = new Mesh(new CylinderGeometry(radius * 0.76, radius * 0.76, 2.8, 24, 1, true), rainMat2); rain2.position.y = 1.35; rain2.rotation.y = 1; g.add(rain2);
   const mk = (geo, color) => { const m = new Mesh(geo, new MeshBasicMaterial({ color, transparent: true, opacity: 0, blending: AdditiveBlending, depthWrite: false, side: DoubleSide, fog: false })); m.rotation.x = -Math.PI / 2; g.add(m); return m; };
-  const scan = mk(new RingGeometry(0, 1, 48), C.signal), scanEdge = mk(new RingGeometry(0.98, 1.02, 48), 0xffd0c8);
+  const scan = mk(new RingGeometry(0, 1, 48), gray ? 0x9a9aa0 : C.signal), scanEdge = mk(new RingGeometry(0.98, 1.02, 48), gray ? 0xf2f2f2 : 0xffd0c8);
   g.visible = false;
   const setSweep = (h, wireBelow, y0, y1) => {
     if (wireBelow) { planeSolid.normal.set(0, 1, 0); planeSolid.constant = -h; planeWire.normal.set(0, -1, 0); planeWire.constant = h; }
@@ -283,66 +283,93 @@ function initCard(stage) {
   stage.addEventListener('mascot:fx', () => { nextFx = t; });
 }
 
-/* =================================================================== mode: realm */
+/* =================================================================== mode: realm (tiny rolling world) */
 function initRealm(stage) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const small = Math.min(innerWidth, innerHeight) < 700;
   const spotEl = document.querySelector(stage.dataset.mascotSpot || '[data-mascot-spot]');
   const renderer = makeRenderer(stage, small ? 1.35 : 1.5); if (!renderer) return;
-  const scene = new Scene(), cam = new PerspectiveCamera(32, 1, 0.1, 80);
+  const scene = new Scene(), cam = new PerspectiveCamera(32, 1, 0.1, 120);
   scene.fog = new Fog(C.void, 10, 30);
-  lights(scene);
+  scene.add(new HemisphereLight(0x9a9aa0, 0x0b0b0c, 1.0));
+  const key = new DirectionalLight(0xffffff, 1.8); key.position.set(3, 5, 4); scene.add(key);
+  const rim = new DirectionalLight(0xb8bcc4, 1.8); rim.position.set(-4, 2.5, -4); scene.add(rim);
   const [planeSolid, planeWire] = clipPlanes();
   const world = new Group(); scene.add(world);
+  const G = { ground: 0x242427, ground2: 0x2d2d31, path: 0x3a3a3f, dash: 0x9a9aa0, tree: 0x1b1b1e, tree2: 0x232326, rock: 0x36363b, crystal: 0x8c8c94, lamp: 0xe8e8ea };
+  const gm = (color, o = {}) => new MeshStandardMaterial({ color, roughness: 0.9, metalness: 0.05, flatShading: true, ...o });
 
-  /* --- flowing wireframe terrain --- */
-  const TW = 44, TD = 30, SX = small ? 56 : 80, SZ = small ? 38 : 54;
-  const tGeo = new PlaneGeometry(TW, TD, SX, SZ); tGeo.rotateX(-Math.PI / 2); tGeo.translate(0, 0, -6);
-  const tPos = tGeo.attributes.position, base = Float32Array.from(tPos.array);
-  const tCol = new BufferAttribute(new Float32Array(tPos.count * 3), 3); tGeo.setAttribute('color', tCol);
-  const terrain = new Mesh(tGeo, new MeshBasicMaterial({ wireframe: true, vertexColors: true, transparent: true, opacity: 0.75, blending: AdditiveBlending, depthWrite: false }));
-  world.add(terrain);
-  const dim = new Color(0x160302), hot = new Color(0xffb0a4), mid = new Color(C.signal);
-
-  /* --- rune circle under the mascot --- */
-  const rc = canvas(512, 512);
-  { const x = rc.getContext('2d'); x.translate(256, 256); x.strokeStyle = '#ff4a3d'; x.fillStyle = '#ff4a3d';
-    x.lineWidth = 3; x.beginPath(); x.arc(0, 0, 250, 0, 7); x.stroke(); x.lineWidth = 1.5; x.beginPath(); x.arc(0, 0, 212, 0, 7); x.stroke(); x.beginPath(); x.arc(0, 0, 150, 0, 7); x.stroke();
-    x.font = 'bold 26px monospace'; x.textAlign = 'center'; x.textBaseline = 'middle';
-    for (let i = 0; i < 28; i++) { x.save(); x.rotate((i / 28) * Math.PI * 2); x.fillText(rnd(GLYPHS), 0, -231); x.restore(); }
-    x.lineWidth = 2; for (let k = 0; k < 2; k++) { x.beginPath(); for (let i = 0; i <= 3; i++) { const a = (i / 3) * Math.PI * 2 + k * Math.PI; x.lineTo(Math.sin(a) * 150, -Math.cos(a) * 150); } x.stroke(); }
-    for (let i = 0; i < 6; i++) { const a = (i / 6) * Math.PI * 2; x.beginPath(); x.arc(Math.sin(a) * 181, -Math.cos(a) * 181, 9, 0, 7); x.stroke(); } }
-  const rune = new Mesh(new PlaneGeometry(3.4, 3.4), new MeshBasicMaterial({ map: new CanvasTexture(rc), transparent: true, opacity: 0.5, blending: AdditiveBlending, depthWrite: false, fog: false }));
-  rune.rotation.x = -Math.PI / 2; rune.position.y = 0.01; world.add(rune);
-
-  /* --- glow + sparks + floating glyphs --- */
-  const gc = canvas(64, 64);
-  { const x = gc.getContext('2d'); const g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.25, 'rgba(255,255,255,.6)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); }
-  const dot = new CanvasTexture(gc);
-  const halo = new Sprite(new SpriteMaterial({ map: dot, color: 0xc8221b, transparent: true, opacity: 0.35, blending: AdditiveBlending, depthWrite: false, fog: false }));
-  halo.scale.set(6.5, 6.5, 1); halo.position.set(0, 1.3, -1.6); world.add(halo);
-  const NP = small ? 140 : 240, pPos = new Float32Array(NP * 3), pCol = new Float32Array(NP * 3), pSeed = [];
-  for (let i = 0; i < NP; i++) { const c = Math.random() < 0.6 ? mid : new Color(C.washi); pCol.set([c.r, c.g, c.b], i * 3);
-    pSeed.push({ a: Math.random() * 6.28, r: 1.2 + Math.random() * 6, y: Math.random() * 5, v: 0.12 + Math.random() * 0.35, w: (Math.random() - 0.5) * 0.25 }); }
-  const pGeo = new BufferGeometry(); pGeo.setAttribute('position', new BufferAttribute(pPos, 3)); pGeo.setAttribute('color', new BufferAttribute(pCol, 3));
-  world.add(new Points(pGeo, new PointsMaterial({ size: 0.09, map: dot, vertexColors: true, transparent: true, opacity: 0.9, blending: AdditiveBlending, depthWrite: false, sizeAttenuation: true })));
-  const runes = [];
-  const NR = small ? 6 : 10;
-  for (let i = 0; i < NR; i++) {
-    const c = canvas(64, 64), x = c.getContext('2d'); x.font = 'bold 44px monospace'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#ff4a3d'; x.shadowColor = '#ff4a3d'; x.shadowBlur = 10; x.fillText(rnd(GLYPHS), 32, 34);
-    const s = new Sprite(new SpriteMaterial({ map: new CanvasTexture(c), transparent: true, opacity: 0.8, blending: AdditiveBlending, depthWrite: false }));
-    const sz = 0.22 + Math.random() * 0.2; s.scale.set(sz, sz, 1); world.add(s);
-    runes.push({ s, a: (i / NR) * 6.28 + Math.random(), r: 1.8 + Math.random() * 1.6, y: 0.6 + Math.random() * 2, sp: 0.15 + Math.random() * 0.2 });
+  /* --- the little planet --- */
+  const R = 4.2;
+  const planet = new Group(); planet.position.y = -R; world.add(planet);
+  const pGeo = new IcosahedronGeometry(R, 5);
+  { const a = pGeo.attributes.position.array; const map = new Map();
+    for (let i = 0; i < a.length; i += 3) { const k = `${a[i].toFixed(3)},${a[i + 1].toFixed(3)},${a[i + 2].toFixed(3)}`; let j = map.get(k); if (j == null) { j = 1 + (Math.random() - 0.5) * 0.025; map.set(k, j); } if (Math.abs(a[i]) > 0.9) { a[i] *= j; a[i + 1] *= j; a[i + 2] *= j; } }
+    pGeo.computeVertexNormals(); }
+  planet.add(new Mesh(pGeo, gm(G.ground)));
+  // wireframe skin with a travelling light band
+  const wGeo = new IcosahedronGeometry(R + 0.03, 5);
+  const wPos = wGeo.attributes.position, wCol = new BufferAttribute(new Float32Array(wPos.count * 3), 3); wGeo.setAttribute('color', wCol);
+  const skin = new Mesh(wGeo, new MeshBasicMaterial({ wireframe: true, vertexColors: true, transparent: true, opacity: 0.55, blending: AdditiveBlending, depthWrite: false }));
+  planet.add(skin);
+  // the path: a band around the planet along the running direction, with dashes
+  const band = new Mesh(new CylinderGeometry(R + 0.015, R + 0.015, 1.15, 120, 1, true), gm(G.path, { side: DoubleSide }));
+  band.rotation.z = Math.PI / 2; planet.add(band);
+  for (const s of [-1, 1]) { const e = new Mesh(new CylinderGeometry(R + 0.03, R + 0.03, 0.05, 120, 1, true), gm(0x55555b, { side: DoubleSide })); e.rotation.z = Math.PI / 2; e.position.x = s * 0.6; planet.add(e); }
+  const up = new Vector3(0, 1, 0), place = (obj, dir, lift = 0) => { dir.normalize(); obj.position.copy(dir).multiplyScalar(R + lift); obj.quaternion.setFromUnitVectors(up, dir); planet.add(obj); return obj; };
+  const dashGeo = new BoxGeometry(0.06, 0.02, 0.28), dashMat = gm(G.dash, { emissive: 0x2a2a2e });
+  for (let i = 0; i < 48; i++) { const a = (i / 48) * Math.PI * 2; place(new Mesh(dashGeo, dashMat), new Vector3(0, Math.cos(a), Math.sin(a)), 0.02); }
+  // lamps along the path
+  const lampMat = new MeshBasicMaterial({ color: G.lamp }), poleMat = gm(0x4a4a50);
+  const lamps = [];
+  for (let i = 0; i < 12; i++) {
+    const a = (i / 12) * Math.PI * 2 + 0.13, s = i % 2 ? 1 : -1, g = new Group();
+    g.add(new Mesh(new CylinderGeometry(0.025, 0.035, 0.7, 5), poleMat)).position.y = 0.35;
+    const bulb = new Mesh(new IcosahedronGeometry(0.07, 0), lampMat); bulb.position.y = 0.74; g.add(bulb);
+    place(g, new Vector3(s * 0.78, Math.cos(a), Math.sin(a))); lamps.push(bulb);
   }
+  // trees, rocks, crystals off the path
+  const treeMats = [gm(G.tree), gm(G.tree2)], rockMat = gm(G.rock), crysMat = gm(G.crystal, { emissive: 0x1a1a1e, roughness: 0.4 });
+  const N = small ? 55 : 85;
+  for (let i = 0; i < N; i++) {
+    let d; do { d = new Vector3(Math.random() * 2 - 1, Math.random() * 2 - 1, Math.random() * 2 - 1); } while (d.lengthSq() > 1 || d.lengthSq() < 0.05 || Math.abs(d.clone().normalize().x) * R < 1.0);
+    const r = Math.random(), g = new Group();
+    if (r < 0.55) { const h = 0.5 + Math.random() * 0.7, m = rnd(treeMats);
+      g.add(new Mesh(new CylinderGeometry(0.03, 0.05, h * 0.3, 5), poleMat)).position.y = h * 0.15;
+      for (let k = 0; k < 3; k++) { const c = new Mesh(new ConeGeometry(0.28 - k * 0.07, h * 0.45, 6), m); c.position.y = h * (0.35 + k * 0.22); g.add(c); } }
+    else if (r < 0.85) { const m = new Mesh(new DodecahedronGeometry(0.12 + Math.random() * 0.2, 0), rockMat); m.position.y = 0.06; m.rotation.set(Math.random() * 3, Math.random() * 3, 0); g.add(m); }
+    else { for (let k = 0; k < 3; k++) { const c = new Mesh(new OctahedronGeometry(0.08 + Math.random() * 0.06, 0), crysMat); c.scale.y = 2.2; c.position.set((k - 1) * 0.09, 0.15, (Math.random() - 0.5) * 0.1); c.rotation.z = (k - 1) * 0.35; g.add(c); } }
+    g.rotation.y = Math.random() * 6.28; const holder = new Group(); holder.add(g); place(holder, d);
+  }
+
+  /* --- sky: stars, dust, two tiny moons --- */
+  const gc = canvas(64, 64);
+  { const x = gc.getContext('2d'); const g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.25, 'rgba(255,255,255,.55)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); }
+  const dot = new CanvasTexture(gc);
+  const NS = small ? 260 : 450, sPos = new Float32Array(NS * 3);
+  for (let i = 0; i < NS; i++) { const v = new Vector3(Math.random() * 2 - 1, Math.random() * 1.4 - 0.2, -Math.random()).normalize().multiplyScalar(26 + Math.random() * 10); sPos.set([v.x, v.y, v.z], i * 3); }
+  const sGeo = new BufferGeometry(); sGeo.setAttribute('position', new BufferAttribute(sPos, 3));
+  const stars = new Points(sGeo, new PointsMaterial({ size: 0.16, map: dot, color: 0xc8c8cc, transparent: true, opacity: 0.8, blending: AdditiveBlending, depthWrite: false, fog: false }));
+  world.add(stars);
+  const halo = new Sprite(new SpriteMaterial({ map: dot, color: 0x6a6a72, transparent: true, opacity: 0.22, blending: AdditiveBlending, depthWrite: false, fog: false }));
+  halo.scale.set(13, 13, 1); halo.position.set(0, -1.5, -3); world.add(halo);
+  const moons = [];
+  for (const [r, p, sp] of [[0.45, [-5.5, 3.2, -6], 0.18], [0.25, [5.8, 4.2, -9], -0.12]]) { const m = new Mesh(new IcosahedronGeometry(r, 1), gm(0x3c3c42)); m.position.set(...p); world.add(m); moons.push({ m, sp, base: p[1] }); }
+  const ND = small ? 60 : 110, dPos = new Float32Array(ND * 3), dSeed = [];
+  for (let i = 0; i < ND; i++) dSeed.push({ x: (Math.random() - 0.5) * 12, y: Math.random() * 5, z: (Math.random() - 0.5) * 8, v: 0.1 + Math.random() * 0.25 });
+  const dGeo = new BufferGeometry(); dGeo.setAttribute('position', new BufferAttribute(dPos, 3));
+  world.add(new Points(dGeo, new PointsMaterial({ size: 0.07, map: dot, color: 0xd6d6da, transparent: true, opacity: 0.7, blending: AdditiveBlending, depthWrite: false })));
 
   /* --- creature --- */
   const mover = new Group(); world.add(mover);
   const cr = buildCreature(stage, planeSolid, planeWire); mover.add(cr.rig);
-  const shadow = shadowMesh(0.95, 0.9); shadow.position.y = 0.02; world.add(shadow);
-  const sweep = buildSweep(mover, cr, planeSolid, planeWire, { Y1: 2.5 });
+  cr.wireMat.color.set(0xd8d8dc); cr.glow.color.set(0xcfd2d8);
+  cr.laptop.position.set(0, 0.62, 0.5); cr.laptop.rotation.x = -0.25; // carried in front while running
+  const shadow = shadowMesh(0.7, 0.85); shadow.position.y = 0.03; world.add(shadow);
+  const sweep = buildSweep(mover, cr, planeSolid, planeWire, { Y1: 2.6, gray: true });
 
-  /* --- camera framing: mascot sits inside the spot element, scene fills the whole section --- */
-  const target = new Vector3(0, 1.15, 0), ELEV = 0.2, FRAME_H = 3.9;
+  /* --- camera framing: mascot inside the spot element, scene fills the whole section --- */
+  const target = new Vector3(0, 1.1, 0), ELEV = 0.3, FRAME_H = 4.4;
   function resize() {
     const r = stage.getBoundingClientRect(); if (!r.width || !r.height) return;
     const W = r.width, H = r.height; renderer.setSize(W, H, false); cam.aspect = W / H;
@@ -351,63 +378,57 @@ function initRealm(stage) {
     const d = (FRAME_H * H / sh) / (2 * Math.tan((cam.fov * Math.PI) / 360));
     cam.position.set(0, target.y + Math.sin(ELEV) * d, Math.cos(ELEV) * d); cam.lookAt(target);
     cam.setViewOffset(W, H, W / 2 - sx, H / 2 - sy, W, H);
-    scene.fog.near = d * 0.9; scene.fog.far = d + 22;
-    cam.far = d + 40; cam.updateProjectionMatrix();
+    scene.fog.near = d * 0.75; scene.fog.far = d + 14;
+    cam.far = d + 60; cam.updateProjectionMatrix();
     if (reduce) renderer.render(scene, cam);
   }
   new ResizeObserver(resize).observe(stage); if (spotEl) new ResizeObserver(resize).observe(spotEl); resize();
 
-  /* --- terrain flow + wave --- */
+  /* --- wire skin colours: faint grid + a ring of light that rolls out from the runner --- */
+  const base = new Color(0x2a2a2e), hot = new Color(0xf2f2f4);
   let waveT = -9;
-  function terrainUpdate(t, energy) {
-    const a = tPos.array, col = tCol.array, wr = (t - waveT) * 5.5, wOn = t - waveT < 4.2, fade = wOn ? 1 - (t - waveT) / 4.2 : 0, mx = mover.position.x;
-    for (let i = 0, n = tPos.count; i < n; i++) {
-      const x = base[i * 3], z = base[i * 3 + 2];
-      const flat = Math.min(1, Math.max(0, (Math.hypot(x, z) - 1.8) / 3));
-      let h = (Math.sin(x * 0.32 + t * 0.55) * Math.cos(z * 0.28 - t * 0.42) * 0.55 + Math.sin((x + z) * 0.6 - t * 0.9) * 0.16) * flat;
-      let k = 0;
-      if (wOn) { const dw = Math.hypot(x - mx, z) - wr; k = Math.exp(-dw * dw * 0.9) * fade; h += k * 0.45; }
-      a[i * 3 + 1] = h - 0.02;
-      const near = Math.min(1, Math.max(0.15, (8.5 - z) / 6)), gl = Math.min(1, (0.04 + (h + 0.6) * 0.12 + energy * 0.2) * near);
-      const c0 = dim.r + (mid.r - dim.r) * gl, c1 = dim.g + (mid.g - dim.g) * gl, c2 = dim.b + (mid.b - dim.b) * gl;
-      col[i * 3] = (c0 + (hot.r - c0) * k) * near; col[i * 3 + 1] = (c1 + (hot.g - c1) * k) * near; col[i * 3 + 2] = (c2 + (hot.b - c2) * k) * near;
+  function skinUpdate(t, energy) {
+    const a = wPos.array, col = wCol.array, th = planet.rotation.x, c = Math.cos(th), s = Math.sin(th);
+    const since = t - waveT, on = since < 3.2, wr = since * 1.05, fade = on ? 1 - since / 3.2 : 0;
+    const b = 0.55 + energy * 0.6;
+    for (let i = 0, n = wPos.count; i < n; i++) {
+      const y = a[i * 3 + 1], z = a[i * 3 + 2], yw = (y * c - z * s) / (R + 0.03);
+      let k = 0; if (on) { const dd = Math.acos(Math.max(-1, Math.min(1, yw))) - wr; k = Math.exp(-dd * dd * 40) * fade; }
+      const lit = b * (0.6 + 0.4 * Math.max(0, yw));
+      col[i * 3] = base.r * lit + (hot.r - base.r * lit) * k; col[i * 3 + 1] = base.g * lit + (hot.g - base.g * lit) * k; col[i * 3 + 2] = base.b * lit + (hot.b - base.b * lit) * k;
     }
-    tPos.needsUpdate = true; tCol.needsUpdate = true;
+    wCol.needsUpdate = true;
   }
 
   let t = 0, nextFx = 3.5;
   function frame(dt) {
     t += dt;
-    // hop left <-> right, lean into the motion, kick the legs
-    const ph = t * 1.7;
-    const x = Math.sin(ph) * 0.55, air = Math.abs(Math.cos(ph)), hop = Math.pow(air, 1.6) * 0.32;
-    mover.position.set(x, hop, 0);
-    const land = Math.max(0, 1 - air * 6);
-    cr.rig.scale.set(1 + land * 0.06, 1 - land * 0.08, 1 + land * 0.06);
-    cr.rig.rotation.z = -Math.cos(ph) * 0.24;
-    cr.rig.rotation.x = -0.05 + Math.sin(ph * 2) * 0.04;
-    mover.rotation.y = Math.sin(t * 0.33) * 0.55 + Math.cos(ph) * 0.12;
-    for (const L of cr.legs) {
-      const kick = Math.sin(t * 9 + (L.s > 0 ? 0 : Math.PI));
-      L.hip.rotation.x = -0.15 + kick * 0.55 * (0.45 + air * 0.55);
-      L.hip.rotation.z = L.s * (0.08 + Math.max(0, kick) * 0.12);
-    }
-    cr.animate(t, dt, { facing: -mover.rotation.y, title: 'rar86g :: realm.ts', earBase: 0.42 + land * 0.18 });
-    shadow.position.x = x; const ss = 1 - hop * 0.9; shadow.scale.set(ss, ss, 1); shadow.material.opacity = 0.9 - hop;
+    // the world rolls under the runner
+    planet.rotation.x -= dt * 0.42;
+    world.rotation.y = -0.75 + Math.sin(t * 0.17) * 0.3;
+    // running: bob twice per stride, lean forward, legs swing, a little side sway
+    const st = t * 9.5, bob = Math.abs(Math.sin(st)) * 0.12;
+    mover.position.set(Math.sin(t * 0.6) * 0.12, 0.3 + bob, 0);
+    cr.rig.rotation.set(0.22 + Math.sin(st * 2) * 0.03, 0, Math.sin(st) * 0.06);
+    cr.rig.scale.set(1, 1, 1);
+    for (const L of cr.legs) { const ph = st + (L.s > 0 ? 0 : Math.PI); L.hip.rotation.set(1.3 + Math.sin(ph) * 0.75, 0, L.s * 0.06); }
+    cr.animate(t, dt, { facing: -world.rotation.y, title: 'rar86g :: realm.ts', earBase: 0.42 + Math.abs(Math.sin(st)) * 0.08 });
+    for (const a of cr.arms) a.sh.rotation.x += Math.sin(st + (a.s > 0 ? Math.PI : 0)) * 0.08;
+    shadow.position.x = mover.position.x; const ss = 1 - bob * 1.5; shadow.scale.set(ss, ss, 1);
 
-    // environment
-    rune.rotation.z = t * 0.12;
-    halo.material.opacity = 0.3 + Math.sin(t * 1.3) * 0.06;
-    for (let i = 0; i < NP; i++) { const s = pSeed[i]; s.y += s.v * dt; if (s.y > 5) s.y = 0; s.a += s.w * dt;
-      pPos[i * 3] = Math.cos(s.a) * s.r; pPos[i * 3 + 1] = s.y; pPos[i * 3 + 2] = Math.sin(s.a) * s.r - 1; }
-    pGeo.attributes.position.needsUpdate = true;
-    for (const r of runes) { r.a += r.sp * dt; r.s.position.set(Math.cos(r.a) * r.r, r.y + Math.sin(t * 1.1 + r.a * 3) * 0.15, Math.sin(r.a) * r.r - 0.5); r.s.material.opacity = 0.45 + Math.sin(t * 2 + r.a) * 0.3; }
+    // sky
+    stars.rotation.y = t * 0.004;
+    for (const m of moons) { m.m.rotation.y += dt * m.sp * 3; m.m.position.y = m.base + Math.sin(t * m.sp * 4) * 0.2; }
+    for (let i = 0; i < ND; i++) { const d = dSeed[i]; d.y += d.v * dt; if (d.y > 5) d.y = 0; d.z += dt * 0.6; if (d.z > 4) d.z = -4;
+      dPos[i * 3] = d.x; dPos[i * 3 + 1] = d.y; dPos[i * 3 + 2] = d.z; }
+    dGeo.attributes.position.needsUpdate = true;
+    lamps.forEach((l, i) => { l.material.color.setScalar(0.75 + Math.sin(t * 3 + i) * 0.2); });
 
-    // wireframe flow every few seconds: terrain wave + creature sweep
+    // wireframe flow every few seconds: light ring over the planet + mascot sweep
     if (!sweep.active && t > nextFx) { sweep.start(); waveT = t; }
     let energy = 0;
-    if (sweep.active) { energy = sweep.update(dt, hop); if (!sweep.active) nextFx = t + 6 + Math.random() * 5; }
-    terrainUpdate(t, energy);
+    if (sweep.active) { energy = sweep.update(dt, mover.position.y - 0.3); if (!sweep.active) nextFx = t + 6 + Math.random() * 5; }
+    skinUpdate(t, energy);
     renderer.render(scene, cam);
   }
   runLoop(stage, frame, reduce, () => { cr.animate(0, 0, { typing: false }); frame(0); });
