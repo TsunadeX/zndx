@@ -745,6 +745,7 @@
   }
   demo.querySelector('[data-r86-down]').addEventListener('click', () => leave(document.querySelector('.r86-feats')));
   demo.querySelector('[data-r86-up]').addEventListener('click', () => leave(document.querySelector('.r86-hero')));
+  document.addEventListener('click', e => { const a = e.target.closest('a[href]'); if (a && locked && !demo.contains(a)) { unlock(); released = true; } }, true);
   new IntersectionObserver(([en]) => {
     if (!mq.matches) return;
     if (en.intersectionRatio === 0) released = false;

@@ -10,8 +10,9 @@
   if (nav) {
     const onScroll = () => nav.classList.toggle('scrolled', scrollY > 30);
     addEventListener('scroll', onScroll, { passive: true }); onScroll();
-    $('.nav__toggle')?.addEventListener('click', () => nav.classList.toggle('open'));
-    $$('.nav__links a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+    const setMenu = o => { nav.classList.toggle('open', o); document.documentElement.classList.toggle('menu-open', o); };
+    $('.nav__toggle')?.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+    $$('.nav__links a').forEach(a => a.addEventListener('click', () => setMenu(false)));
     // active link by section
     const secs = $$('[data-nav]');
     if (secs.length) {
