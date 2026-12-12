@@ -275,7 +275,8 @@
     const desk = $('[data-desk]', el), ptr = $('[data-rptr]', el);
     desk.addEventListener('pointermove', e => {
       const r = desk.getBoundingClientRect();
-      ptr.style.transform = `translate(${e.clientX - r.left}px,${e.clientY - r.top}px)`;
+      const k = r.width / desk.offsetWidth || 1;
+      ptr.style.transform = `translate(${(e.clientX - r.left) / k}px,${(e.clientY - r.top) / k}px)`;
     });
     $$('[data-exrow]', el).forEach(r => r.addEventListener('click', () => { $$('[data-exrow]', el).forEach(x => x.classList.toggle('on', x === r)); }));
     // draggable windows inside the remote desktop
@@ -284,11 +285,11 @@
       w.addEventListener('pointerdown', () => { $$('[data-win]', el).forEach(x => x.classList.toggle('top', x === w)); });
       t.addEventListener('pointerdown', e => {
         e.preventDefault(); t.setPointerCapture(e.pointerId);
-        const dr = desk.getBoundingClientRect(), wr = w.getBoundingClientRect();
-        const ox = e.clientX - wr.left, oy = e.clientY - wr.top;
+        const dr = desk.getBoundingClientRect(), wr = w.getBoundingClientRect(), k = dr.width / desk.offsetWidth || 1;
+        const ox = (e.clientX - wr.left) / k, oy = (e.clientY - wr.top) / k, dw = dr.width / k, dh = dr.height / k, ww = wr.width / k;
         const mv = ev => {
-          w.style.left = clamp(ev.clientX - dr.left - ox, -wr.width + 60, dr.width - 60) + 'px';
-          w.style.top = clamp(ev.clientY - dr.top - oy, 0, dr.height - 56) + 'px';
+          w.style.left = clamp((ev.clientX - dr.left) / k - ox, -ww + 60, dw - 60) + 'px';
+          w.style.top = clamp((ev.clientY - dr.top) / k - oy, 0, dh - 56) + 'px';
         };
         const up = () => { t.removeEventListener('pointermove', mv); t.removeEventListener('pointerup', up); };
         t.addEventListener('pointermove', mv); t.addEventListener('pointerup', up);
@@ -712,4 +713,43 @@
   }).observe(root);
 
   go('overview');
+
+  /* ---------- MOBILE: scale the desktop window + lock the page on the demo ---------- */
+  const demo = root.closest('.r86-demo'), fitEl = root.parentElement;
+  const mq = matchMedia('(max-width: 900px)');
+  function fit() {
+    if (!mq.matches) { demo.classList.remove('m'); fitEl.style.width = fitEl.style.height = root.style.width = root.style.height = ''; root.style.transform = ''; unlock(); return; }
+    demo.classList.add('m');
+    const hint = demo.querySelector('.r86-demo__hint'), nav = demo.querySelector('.r86-demo__nav');
+    const cs = getComputedStyle(demo);
+    const availW = demo.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    const availH = demo.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - hint.offsetHeight - nav.offsetHeight - 20;
+    // portrait: a narrower desktop window that fills the height; landscape: the full desktop size
+    let bw, bh, k;
+    if (availW / availH > 1.2) { bw = 1000; bh = 680; k = Math.min(availW / bw, availH / bh); }
+    else { bw = 760; k = availW / bw; bh = clamp(availH / k, 560, 1400); k = Math.min(k, availH / bh); }
+    root.style.width = bw + 'px'; root.style.height = bh + 'px';
+    fitEl.style.width = bw * k + 'px'; fitEl.style.height = bh * k + 'px';
+    root.style.transform = `scale(${k})`;
+  }
+  let locked = false, released = false;
+  function lock() {
+    if (locked) return; locked = true;
+    demo.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setTimeout(() => { if (!locked) return; window.scrollTo({ top: demo.getBoundingClientRect().top + scrollY, behavior: 'instant' }); document.documentElement.classList.add('r86-lock'); }, 450);
+  }
+  function unlock() { locked = false; document.documentElement.classList.remove('r86-lock'); }
+  function leave(target) {
+    unlock(); released = true;
+    target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  demo.querySelector('[data-r86-down]').addEventListener('click', () => leave(document.querySelector('.r86-feats')));
+  demo.querySelector('[data-r86-up]').addEventListener('click', () => leave(document.querySelector('.r86-hero')));
+  new IntersectionObserver(([en]) => {
+    if (!mq.matches) return;
+    if (en.intersectionRatio === 0) released = false;
+    else if (en.intersectionRatio > 0.55 && !released) lock();
+  }, { threshold: [0, 0.55] }).observe(demo);
+  fit(); addEventListener('resize', fit); mq.addEventListener?.('change', fit);
+  document.fonts?.ready.then(fit);
 })();
