@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Downloads – RAR86G</title>
-<meta name="claude:search" content="Downloads page of the RAR86G website with brand files such as the wordmark and Hanko seal, in a dark Japanese-inspired style.">
+<meta name="claude:search" content="Downloads page of the RAR86G website listing ROOT86 installers for Windows and Linux, which show a will be deployed soon notice, plus brand files such as the wordmark and Hanko seal. Dark Japanese-inspired style.">
 <meta name="description" content="RAR86G downloads: brand files, software releases soon.">
 <meta name="theme-color" content="#030303">
 <link rel="icon" href="assets/img/seal.svg" type="image/svg+xml">
@@ -31,12 +31,28 @@
   <header class="page-head">
     <div class="eyebrow">Downloads</div>
     <h1>Down<br><span>loads</span></h1>
-    <p>RAR86G brand files. Software releases follow soon.</p>
+    <p>ROOT86 installers and RAR86G brand files.</p>
   </header>
   <section class="dl">
     <ul class="dl__list">
-    <li class="dl__item reveal" data-cat="brand" data-delay="0.05">
+    <li class="dl__item reveal" data-cat="software" data-delay="0">
       <span class="dl__idx">01</span>
+      <div class="dl__name">ROOT86 for Windows<small>Console + agent installer · Windows 10 / 11, Server 2019+</small></div>
+      <span class="dl__meta">MSI</span>
+      <span class="dl__meta">Software</span>
+      <span class="dl__meta">Soon</span>
+      <button class="btn btn--red" type="button" data-soon="ROOT86 for Windows">Download ↓</button>
+    </li>
+    <li class="dl__item reveal" data-cat="software" data-delay="0.05">
+      <span class="dl__idx">02</span>
+      <div class="dl__name">ROOT86 for Linux<small>Console + agent · .deb / .rpm, x86_64</small></div>
+      <span class="dl__meta">DEB / RPM</span>
+      <span class="dl__meta">Software</span>
+      <span class="dl__meta">Soon</span>
+      <button class="btn btn--red" type="button" data-soon="ROOT86 for Linux">Download ↓</button>
+    </li>
+    <li class="dl__item reveal" data-cat="brand" data-delay="0.05">
+      <span class="dl__idx">03</span>
       <div class="dl__name">RAR86G wordmark (white)<small>SVG · for dark backgrounds</small></div>
       <span class="dl__meta">SVG</span>
       <span class="dl__meta">Brand</span>
@@ -44,7 +60,7 @@
       <a class="btn" href="assets/downloads/rar86g-wordmark-white.svg" download>Download ↓</a>
     </li>
     <li class="dl__item reveal" data-cat="brand" data-delay="0.10">
-      <span class="dl__idx">02</span>
+      <span class="dl__idx">04</span>
       <div class="dl__name">RAR86G wordmark (black)<small>SVG · for light backgrounds</small></div>
       <span class="dl__meta">SVG</span>
       <span class="dl__meta">Brand</span>
@@ -52,7 +68,7 @@
       <a class="btn" href="assets/downloads/rar86g-wordmark-black.svg" download>Download ↓</a>
     </li>
     <li class="dl__item reveal" data-cat="brand" data-delay="0.15">
-      <span class="dl__idx">03</span>
+      <span class="dl__idx">05</span>
       <div class="dl__name">RAR86G wordmark PNG<small>2000 px, transparent</small></div>
       <span class="dl__meta">PNG</span>
       <span class="dl__meta">Brand</span>
@@ -60,7 +76,7 @@
       <a class="btn" href="assets/downloads/rar86g-wordmark-2000.png" download>Download ↓</a>
     </li>
     <li class="dl__item reveal" data-cat="brand" data-delay="0.20">
-      <span class="dl__idx">04</span>
+      <span class="dl__idx">06</span>
       <div class="dl__name">Hanko seal<small>Red seal with the R</small></div>
       <span class="dl__meta">SVG</span>
       <span class="dl__meta">Brand</span>
@@ -68,16 +84,12 @@
       <a class="btn" href="assets/downloads/rar86g-seal.svg" download>Download ↓</a>
     </li>
     <li class="dl__item reveal" data-cat="brand" data-delay="0.25">
-      <span class="dl__idx">05</span>
+      <span class="dl__idx">07</span>
       <div class="dl__name">Hanko seal PNG<small>512 × 512 px</small></div>
       <span class="dl__meta">PNG</span>
       <span class="dl__meta">Brand</span>
       <span class="dl__meta">16 KB</span>
       <a class="btn" href="assets/downloads/rar86g-seal-512.png" download>Download ↓</a>
-    </li>
-    <li class="dl__item dl__item--soon reveal" data-cat="brand" data-delay="0.30">
-      <span class="dl__idx">—</span>
-      <div class="dl__name">More soon<small>ROOT86 builds will land here once they are ready.</small></div>
     </li>
     </ul>
   </section>
@@ -90,6 +102,14 @@
     <a href="#top">Back to top ↑</a>
   </div>
 </footer>
+<div class="soon" role="dialog" aria-modal="true" aria-labelledby="soon-t" hidden>
+  <div class="soon__box">
+    <span class="eyebrow">Download</span>
+    <h2 id="soon-t">Will be deployed soon</h2>
+    <p><b data-soon-name>ROOT86</b> is still in development. The installer will be available here as soon as the first release is ready.</p>
+    <button class="btn" type="button" data-soon-close>Got it</button>
+  </div>
+</div>
 <div class="grain" aria-hidden="true"></div>
 <script src="assets/js/main.js"></script>
 <script src="assets/js/cursor.js"></script>

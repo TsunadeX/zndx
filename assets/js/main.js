@@ -214,3 +214,17 @@
   /* year */
   $$('[data-year]').forEach(el => el.textContent = new Date().getFullYear());
 })();
+
+/* "will be deployed soon" dialog for unreleased downloads */
+(() => {
+  const dlg = document.querySelector('.soon'); if (!dlg) return;
+  const name = dlg.querySelector('[data-soon-name]'), close = dlg.querySelector('[data-soon-close]');
+  let last = null;
+  const hide = () => { dlg.hidden = true; last?.focus(); };
+  document.querySelectorAll('[data-soon]').forEach(b => b.addEventListener('click', () => {
+    last = b; name.textContent = b.dataset.soon; dlg.hidden = false; close.focus();
+  }));
+  close.addEventListener('click', hide);
+  dlg.addEventListener('click', e => { if (e.target === dlg) hide(); });
+  dlg.addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
+})();

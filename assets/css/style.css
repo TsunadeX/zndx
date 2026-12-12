@@ -226,3 +226,13 @@ html.has-cur,html.has-cur *{cursor:none!important}
 .cur.labeled .cur__label{opacity:1}
 .dl__item--soon{opacity:.6}
 .dl__item--soon .dl__name{color:var(--stone)}
+
+/* "will be deployed soon" dialog */
+.soon{position:fixed;inset:0;z-index:150;display:grid;place-items:center;padding:24px;background:rgba(3,3,3,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);animation:soonIn .3s ease}
+.soon[hidden]{display:none}
+.soon__box{width:min(520px,100%);background:var(--sumi);border:1px solid var(--line);padding:40px 36px 36px;clip-path:polygon(0 0,calc(100% - 28px) 0,100% 28px,100% 100%,0 100%);animation:soonUp .45s var(--ease)}
+.soon__box h2{font-family:var(--f-display);text-transform:uppercase;font-size:clamp(28px,4vw,40px);line-height:1;font-weight:600;margin:0 0 16px}
+.soon__box p{color:rgba(242,239,232,.7);margin-bottom:28px}
+.soon__box p b{color:var(--washi);font-weight:500}
+@keyframes soonIn{from{opacity:0}}
+@keyframes soonUp{from{opacity:0;transform:translateY(24px)}}
