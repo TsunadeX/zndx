@@ -31,8 +31,25 @@
 @media (max-width:1000px){.r86-feats{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.r86-feats{grid-template-columns:1fr}}
 
-.work__more{margin-top:8vh;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;border:1px dashed var(--line);padding:28px 32px}
+.work__more{margin-top:8vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:24px;border:1px dashed var(--line);padding:28px 32px}
 .work__more p{color:rgba(242,239,232,.65)}
+.work__more-text{display:flex;flex-direction:column;align-items:flex-start;gap:24px}
+
+/* "More soon." 3D mascot (assets/js/mascot.js -> mascot-3d.js) */
+.mascot{position:relative;height:clamp(300px,34vw,460px);min-width:0;
+  background:radial-gradient(ellipse 60% 55% at 50% 60%,rgba(200,34,27,.13),transparent 70%)}
+.mascot canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .8s var(--ease)}
+.mascot.mascot--on canvas{opacity:1}
+.mascot--off{display:none}
+.work__more:has(.mascot--off){grid-template-columns:1fr}
+.mascot__tag{position:absolute;left:0;bottom:0;z-index:1;font-family:var(--f-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--stone);pointer-events:none}
+.mascot__tag::before{content:"";display:inline-block;width:6px;height:6px;background:var(--signal);margin-right:8px;vertical-align:1px;animation:mascotBlink 1.2s steps(2,start) infinite}
+@keyframes mascotBlink{to{visibility:hidden}}
+@media (max-width:900px){
+  .work__more{grid-template-columns:1fr;padding:24px 20px}
+  .mascot{height:min(92vw,380px)}
+}
+@media (prefers-reduced-motion:reduce){.mascot__tag::before{animation:none}}
 
 /* ---------- CONSOLE WINDOW ---------- */
 .r86{--bg:#0E0E0E;--bg2:#050505;--panel:#151515;--hi:#1C1C1C;--tx:#F2EFE8;--mut:rgba(242,239,232,.6);--ln:rgba(242,239,232,.12);--ln2:rgba(242,239,232,.07);
