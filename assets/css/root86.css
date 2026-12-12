@@ -313,9 +313,10 @@
 .r86-demo.m .r86-fit{flex:none}
 .r86-demo.m .r86{position:absolute;left:0;top:0;min-height:0;transform-origin:0 0}
 .r86-demo.m .r86-demo__nav{display:flex;gap:8px;width:100%;justify-content:space-between;align-items:center}
-.r86-demo__nav button{font-family:var(--f-mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;background:none;color:var(--washi);border:2px solid var(--washi);min-height:44px;padding:0 18px;display:inline-flex;align-items:center;gap:10px}
+.r86-demo__nav button{-webkit-appearance:none;appearance:none;border-radius:0;white-space:nowrap;flex:none;line-height:1;-webkit-tap-highlight-color:transparent;font-family:var(--f-mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;background:none;color:var(--washi);border:2px solid var(--washi);min-height:44px;padding:0 18px;display:inline-flex;align-items:center;gap:10px}
 .r86-demo__nav button[data-r86-down]{border-color:var(--signal);color:var(--signal)}
 .r86-demo__nav button[data-r86-down] i{display:block;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translate(-2px,-2px);animation:r86bob 1.4s ease-in-out infinite}
-.r86-demo__nav small{font-family:var(--f-mono);font-size:10px;letter-spacing:.12em;color:var(--stone);text-transform:uppercase;text-align:center}
+.r86-demo__nav small{font-family:var(--f-mono);font-size:10px;letter-spacing:.12em;color:var(--stone);text-transform:uppercase;text-align:center;flex:1;min-width:0}
+@media (max-width:420px){.r86-demo__nav small{display:none}.r86-demo__nav button{padding:0 14px}}
 @keyframes r86bob{50%{transform:rotate(45deg) translate(2px,2px)}}
 html.r86-lock,html.r86-lock body{overflow:hidden;overscroll-behavior:none}
