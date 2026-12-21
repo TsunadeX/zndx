@@ -41,13 +41,14 @@ function faceCanvas(skill, idx, colored) {
   g.fillText(String(idx + 1).padStart(2, '0'), 26, 24);
   // icon or monogram
   const icon = skill.icon;
-  const fg = colored && icon && icon.hex ? '#' + icon.hex : '#F2EFE8';
+  const lum = h => { const n = parseInt(h, 16); return (0.2126 * (n >> 16) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255)) / 255; };
+  // brand colour on hover; brands that are too dark on black use the signal red
+  const fg = colored && icon && icon.hex ? (lum(icon.hex) > 0.22 ? '#' + icon.hex : '#FF4A3D') : '#F2EFE8';
   if (icon && icon.path) {
     const s = 112 / 24;
     g.save(); g.translate(TEX / 2 - 56, 50); g.scale(s, s);
     g.fillStyle = fg;
     // very dark brand colours vanish on black: outline glow keeps them visible
-    if (colored) { g.shadowColor = 'rgba(242,239,232,.55)'; g.shadowBlur = 6; }
     g.fill(new Path2D(icon.path)); g.restore();
   } else {
     const mono = skill.mono || skill.name.replace(/[^A-Za-z0-9#+]/g, '').slice(0, 2).toUpperCase();
@@ -182,8 +183,8 @@ function init(stage, skills, opts = {}) {
     const fitW = R / Math.tan((cam.fov * Math.PI / 180) / 2) / cam.aspect;
     const wide = W > 900;
     // phones: orbits are stretched vertically (see orbitPos) and may overflow the sides a little
-    tall = cam.aspect < 0.85 ? 1.75 : 1;
-    cam.userData.z = clamp(wide ? Math.max(fitW * 0.8, R * 2.3) : Math.max(fitW * (tall > 1 ? 0.62 : 0.9), R * 2.2), 12, 34);
+    tall = cam.aspect < 0.85 ? 1.5 : 1;
+    cam.userData.z = clamp(wide ? Math.max(fitW * 0.8, R * 2.3) : Math.max(fitW * (tall > 1 ? 0.74 : 0.9), R * 2.2), 12, 34);
     // desktop: push the scene right so the headline on the left stays clear; phones: a bit lower
     if (wide) cam.setViewOffset(W, H, -W * 0.13, 0, W, H); else cam.setViewOffset(W, H, 0, -H * 0.05, W, H);
     cam.updateProjectionMatrix();
@@ -375,6 +376,8 @@ function init(stage, skills, opts = {}) {
     }
 
     // label follows the hovered tile
+    // in the wall every tile already shows its name: label only in orbit mode
+    label.classList.toggle('on', !!hovered && !focus);
     if (hovered) {
       v.copy(hovered.pos); v.y += 0.85 * hovered.g.scale.x; v.project(cam);
       label.style.transform = `translate(${((v.x + 1) / 2 * W).toFixed(1)}px,${((1 - v.y) / 2 * H).toFixed(1)}px)`;
