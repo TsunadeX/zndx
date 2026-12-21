@@ -85,6 +85,8 @@ function init(stage, skills, opts = {}) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const small = () => stage.clientWidth < 760;
   const cats = [...new Set(skills.map(s => s.cat))];
+  // many skills: smaller tiles in orbit (the focus wall keeps full size)
+  const OS = clamp(Math.sqrt(28 / Math.max(1, skills.length)), 0.74, 1);
 
   const renderer = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, small() ? 1.5 : 1.75));
@@ -129,7 +131,7 @@ function init(stage, skills, opts = {}) {
   const edgeGeo = new EdgesGeometry(geo);
   const sideMat = new MeshStandardMaterial({ color: 0x1a1717, roughness: 0.5, metalness: 0.4, emissive: C.red, emissiveIntensity: 0.25, transparent: true });
   const tiles = skills.map((s, i) => {
-    const plain = faceCanvas(s, i, false), lit = faceCanvas(s, i, true);
+    const plain = faceCanvas(s, i, false); // hover texture is drawn on first hover
     const face = new MeshBasicMaterial({ map: plain, transparent: true });
     const side = sideMat.clone();
     const mesh = new Mesh(geo, [face, side]);
@@ -143,7 +145,7 @@ function init(stage, skills, opts = {}) {
     const ci = cats.indexOf(s.cat);
     const start = new Vector3((Math.random() - 0.5) * 70, (Math.random() - 0.5) * 40, -90 - Math.random() * 60);
     return {
-      s, i, ci, g, mesh, edge, face, side, plain, lit, trail,
+      s, i, ci, g, mesh, edge, face, side, plain, lit: null, trail,
       start, pos: start.clone(), prev: start.clone(), target: new Vector3(),
       delay: 0.35 + i * (1.6 / Math.max(1, skills.length)) + Math.random() * 0.25, flyDur: 1.5 + Math.random() * 0.5,
       spin: (Math.random() < 0.5 ? -1 : 1) * (2 + Math.random() * 2) * Math.PI,
@@ -153,10 +155,14 @@ function init(stage, skills, opts = {}) {
   const meshes = tiles.map(t => t.mesh);
 
   /* --- orbits: one per category */
+  // small categories on the inner orbits, big ones outside; spacing shrinks when there are many
+  const counts = cats.map((c, k) => tiles.filter(t => t.ci === k).length);
+  const rank = counts.map((n, k) => k).sort((a, b) => counts[a] - counts[b] || a - b);
+  const step = cats.length > 4 ? 6.4 / (cats.length - 1) : 1.25;
   const orbits = cats.map((c, k) => {
-    const n = tiles.filter(t => t.ci === k).length;
+    const n = counts[k], ri = rank.indexOf(k);
     return {
-      r: 3.6 + k * 1.25, n,
+      r: Math.max(3.3 + ri * step, (n * 1.45 * TS * OS) / (Math.PI * 2)), n,
       tilt: new Euler((k % 2 ? -1 : 1) * (0.28 + k * 0.1), 0, (k % 2 ? 1 : -1) * (0.18 + k * 0.07)),
       speed: (k % 2 ? -1 : 1) * (0.16 - k * 0.018), phase: k * 1.3
     };
@@ -179,7 +185,7 @@ function init(stage, skills, opts = {}) {
     renderer.setSize(W, H, false);
     cam.aspect = W / H;
     // fit the widest orbit: phones look from further away
-    const R = orbits.length ? orbits[orbits.length - 1].r + 1 : 5;
+    const R = orbits.length ? Math.max(...orbits.map(o => o.r)) + 1 : 5;
     const fitW = R / Math.tan((cam.fov * Math.PI / 180) / 2) / cam.aspect;
     const wide = W > 900;
     // phones: orbits are stretched vertically (see orbitPos) and may overflow the sides a little
@@ -256,6 +262,7 @@ function init(stage, skills, opts = {}) {
     if (hovered) { hovered.face.map = hovered.plain; hovered.face.needsUpdate = true; }
     hovered = tile;
     if (tile) {
+      if (!tile.lit) tile.lit = faceCanvas(tile.s, tile.i, true);
       tile.face.map = tile.lit; tile.face.needsUpdate = true;
       lb.textContent = tile.s.name; ls.textContent = tile.s.cat + (tile.s.note ? ' · ' + tile.s.note : '');
       label.classList.add('on');
@@ -365,7 +372,7 @@ function init(stage, skills, opts = {}) {
       const wobA = (1 - tile.hov) * (reduce ? 0 : 1);
       tile.g.rotateY(spin + Math.sin(t * 0.9 + tile.wob) * 0.28 * wobA);
       tile.g.rotateX(Math.cos(t * 0.7 + tile.wob) * 0.14 * wobA);
-      const sc = tile.scale * TS * (focus && focused ? 1.05 : 0.92) * (1 + tile.hov * 0.32) * (focus && !focused ? 0.7 : 1);
+      const sc = tile.scale * TS * (focus && focused ? 1.05 : 0.92 * OS) * (1 + tile.hov * 0.32) * (focus && !focused ? 0.7 : 1);
       tile.g.scale.setScalar(Math.max(0.0001, sc));
 
       const op = clamp(tile.dim, 0, 1) * (tile.scale > 0.01 ? 1 : 0);
