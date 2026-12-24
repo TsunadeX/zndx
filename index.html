@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RAR86G</title>
-<meta name="claude:search" content="Dark portfolio website for RAR86G with an animated logo intro and the project ROOT86, a root admin tool. Visitors click through an interactive console demo with device list, remote screen, file manager, processes with terminal and packet capture. Black background, white type, red accents and an angular crosshair cursor in a Japanese-inspired style.">
-<meta name="description" content="RAR86G – projects and downloads. Home of ROOT86, a root admin tool for Windows and Linux.">
+<meta name="claude:search" content="Dark website for RAR86G with an animated logo intro and two projects: Raw Launcher, a Windows game launcher, and Zazastan, a multiplayer survival game on floating islands. Visitors switch between launcher screens, explore an interactive world map with 20 places and see game art and update notes. Black background, white type, red accents and an angular crosshair cursor.">
+<meta name="description" content="RAR86G – home of Raw Launcher and Zazastan, a multiplayer survival game on floating islands.">
 <meta name="theme-color" content="#030303">
 <link rel="icon" href="assets/img/seal.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css?v=8d80fd9">
-<link rel="stylesheet" href="assets/css/root86.css?v=8d80fd9">
+<link rel="stylesheet" href="assets/css/projects.css?v=z2">
 </head>
 <body class="is-loading" id="top">
 
@@ -24,7 +24,8 @@
   <button class="nav__toggle" aria-label="Menu"><span></span><span></span></button>
   <ul class="nav__links">
     <li><a href="#top">Start</a></li>
-    <li><a href="#projects">Projects</a></li>
+    <li><a href="#launcher">Raw Launcher</a></li>
+    <li><a href="#zazastan">Zazastan</a></li>
     <li><a href="stack.html">Stack</a></li>
     <li><a class="nav__cta" href="downloads.html">Downloads</a></li>
   </ul>
@@ -53,51 +54,98 @@
   </section>
 
   <div class="marquee" aria-hidden="true"><div class="marquee__track">
-    <span>Projects</span><span class="dot">●</span><span class="fill">RAR86G</span><span class="dot">●</span><span>Void</span><span class="dot">●</span><span>Projects</span><span class="dot">●</span><span class="fill">RAR86G</span><span class="dot">●</span><span>Void</span><span class="dot">●</span><span>Projects</span><span class="dot">●</span><span class="fill">RAR86G</span><span class="dot">●</span><span>Void</span><span class="dot">●</span><span>Projects</span><span class="dot">●</span><span class="fill">RAR86G</span><span class="dot">●</span><span>Void</span><span class="dot">●</span>
+    <span>Raw Launcher</span><span class="dot">●</span><span class="fill">RAR86G</span><span class="dot">●</span><span>Zazastan</span><span class="dot">●</span><span>Raw Launcher</span><span class="dot">●</span><span class="fill">RAR86G</span><span class="dot">●</span><span>Zazastan</span><span class="dot">●</span><span>Raw Launcher</span><span class="dot">●</span><span class="fill">RAR86G</span><span class="dot">●</span><span>Zazastan</span><span class="dot">●</span><span>Raw Launcher</span><span class="dot">●</span><span class="fill">RAR86G</span><span class="dot">●</span><span>Zazastan</span><span class="dot">●</span>
   </div></div>
 
-  <section class="work" id="projects" data-nav>
-    <div class="work__head">
-      <div class="eyebrow">Project 01</div>
-      <h2 class="work__title">Selected <span>projects</span></h2>
+  <section class="work" id="projects">
+    <div class="work__head"><h2 class="work__title">Selected <span>projects</span></h2></div>
+
+    <div class="lx" id="launcher" data-nav>
+      <div class="lx__top">
+        <h3 class="lx__name reveal"><img src="assets/img/seal.svg" alt="">Raw<br>Launcher</h3>
+        <div class="lx__info reveal" data-delay=".12">
+          <p class="lead">The way into the RAR86G Realm. Raw Launcher installs Zazastan, keeps it up to date and starts it with one click.</p>
+          <div class="actions"><a class="btn btn--solid" href="downloads.html">Get Raw Launcher</a><a class="btn" href="#zazastan">See Zazastan</a></div>
+        </div>
+      </div>
+      <div class="lx__stage reveal">
+        <div class="lx__tabs" role="tablist" aria-label="Launcher screens">
+          <button type="button" role="tab" data-v="home" aria-selected="true">Home</button>
+          <button type="button" role="tab" data-v="zazastan" aria-selected="false" tabindex="-1">Zazastan</button>
+          <button type="button" role="tab" data-v="newsletter" aria-selected="false" tabindex="-1">Newsletter</button>
+        </div>
+        <div class="lx__win">
+          <img class="on" data-v="home" src="assets/img/launcher/home.jpg" alt="Raw Launcher home screen with the RAR86G crew in a night stadium">
+          <img data-v="zazastan" src="assets/img/launcher/zazastan.jpg" alt="Zazastan page in Raw Launcher with a red Play button">
+          <img data-v="newsletter" src="assets/img/launcher/newsletter.jpg" alt="Newsletter page in Raw Launcher with the changelog">
+        </div>
+        <p class="lx__cap" aria-live="polite">Home: the featured game, what you played last and what is new.</p>
+      </div>
+      <div class="lx__facts">
+        <div class="reveal"><h3>Closed beta</h3><p>Anyone can install the launcher. To download Zazastan, you need an invitation from RAR86G.</p></div>
+        <div class="reveal" data-delay=".08"><h3>Always the latest version</h3><p>The launcher checks for a new version and shows an Update button when there is one.</p></div>
+        <div class="reveal" data-delay=".16"><h3>Notes for every update</h3><p>Read what changed in the launcher and the game before you jump in.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="zz" id="zazastan" data-nav>
+    <div class="zz-hero">
+      <div class="zz-hero__art" aria-hidden="true">
+        <img src="assets/img/zazastan/duel.jpg" alt=""><img src="assets/img/zazastan/orb.jpg" alt=""><img src="assets/img/zazastan/sky.jpg" alt=""><img src="assets/img/zazastan/smoke.jpg" alt="">
+      </div>
+      <div class="zz-hero__in">
+        <h2><img class="zz-hero__logo" src="assets/img/zazastan/logo.svg" alt="Zazastan"></h2>
+        <p class="lead">Multiplayer survival on floating islands high above the void. Ride dragons, fight with katanas and guns, and end the night at the campfire with your friends.</p>
+        <div class="actions"><a class="btn btn--solid" href="downloads.html">Play with Raw Launcher</a><a class="btn" href="#zz-world">Explore the world</a></div>
+      </div>
     </div>
 
-    <header class="r86-hero">
-      <div class="r86-hero__brand reveal">
-        <img class="r86-hero__rar" src="assets/img/wordmark-white.svg" alt="RAR86G">
-        <img class="r86-hero__logo" src="assets/img/root86-logo.svg" alt="ROOT86">
+    <div class="zz-in zz-world" id="zz-world">
+      <div class="zz-map"><img src="assets/img/zazastan/map.webp" alt="Map of Zazastan with six floating islands"></div>
+      <div>
+        <h3 class="zz-h">Six islands, one void</h3>
+        <p class="lead">Rope bridges connect the lower islands. Everything above them you reach by dragon or airboat. Pick a place on the map.</p>
+        <div class="zz-place">
+          <img class="zz-place__pic" id="zzPic" src="assets/img/zazastan/places/village.jpg" alt="Zrozny in Zazastan">
+          <div class="zz-place__row">
+            <div><h4 id="zzName">Zrozny</h4><small id="zzIsle">Yartayev Gate</small></div>
+            <div class="zz-step"><button type="button" id="zzPrev" aria-label="Previous place">←</button><button type="button" id="zzNext" aria-label="Next place">→</button></div>
+          </div>
+          <p id="zzText" aria-live="polite">The main town.</p>
+        </div>
       </div>
-      <div class="r86-hero__info reveal" data-delay=".12">
-        <div class="card__row"><span>Root admin tool</span><span class="status">In development</span></div>
-        <p class="r86-hero__lead">One console for all your machines. ROOT86 gives you remote screen, files, processes with a terminal and network sniffing on Windows and Linux, end-to-end encrypted and with no open ports.</p>
-        <dl class="r86-stack">
-          <div><dt>Agent</dt><dd>Rust · Windows service / systemd</dd></div>
-          <div><dt>Console</dt><dd>Tauri 2 + Svelte</dd></div>
-          <div><dt>Transport</dt><dd>QUIC via own relay, E2E</dd></div>
-          <div><dt>Sniffing</dt><dd>libpcap / Npcap · .pcapng</dd></div>
-        </dl>
-        <div class="card__tags"><span>Windows</span><span>Linux</span><span>Rust</span><span>Tauri</span><span>QUIC</span></div>
-      </div>
-    </header>
-
-    <div class="r86-demo reveal">
-      <div class="r86-demo__hint"><span class="r86-demo__pulse"></span>Interactive demo · click through the windows</div>
-      <div class="r86-fit">
-      <div class="r86" id="r86" aria-label="ROOT86 console, interactive demo">
-        <noscript><p style="padding:40px">The interactive demo needs JavaScript.</p></noscript>
-      </div>
-      </div>
-      <div class="r86-demo__nav"><button type="button" data-r86-up aria-label="Back up">↑</button><small>Pinch to zoom · simulated data</small><button type="button" data-r86-down>Continue <i></i></button></div>
-      <p class="r86-demo__note">Simulated data. Not connected to real devices.</p>
     </div>
 
-    <div class="r86-feats">
-      <div class="r86-feat reveal"><span class="pillar__n">01</span><h3>No open ports</h3><p>The agent connects out to the relay. On a LAN it only listens if you turn that on.</p></div>
-      <div class="r86-feat reveal" data-delay=".08"><span class="pillar__n">02</span><h3>mTLS + Ed25519</h3><p>Every device has its own identity. New devices enroll with a one-time code.</p></div>
-      <div class="r86-feat reveal" data-delay=".16"><span class="pillar__n">03</span><h3>End-to-end</h3><p>The relay only forwards traffic and never sees content. Sign-in with a passkey.</p></div>
-      <div class="r86-feat reveal" data-delay=".24"><span class="pillar__n">04</span><h3>Audit log</h3><p>Every action is recorded: who, when, which device, which command.</p></div>
+    <div class="zz-in" style="padding-top:0">
+      <h3 class="zz-h">What you do up there</h3>
+      <div class="zz-play">
+        <article class="zz-tile w reveal"><img src="assets/img/zazastan/duel.jpg" alt="Two critters duel with katanas in the arena" loading="lazy"><div><h3>Draw your blade</h3><p>Katanas, longswords, machetes and karambits. Hold your stance, then dash through your opponent.</p></div></article>
+        <article class="zz-tile reveal"><img src="assets/img/zazastan/guns.jpg" alt="A critter fires a rifle near Zatar-Yurt Port" loading="lazy" style="object-position:82% 50%"><div><h3>Or bring a gun</h3><p>Assault rifle, pump, double barrel and a sniper with a real scope.</p></div></article>
+        <article class="zz-tile reveal"><img src="assets/img/zazastan/sky.jpg" alt="A dragon flies over an airboat" loading="lazy" style="object-position:52% 50%"><div><h3>Take off</h3><p>Dragons fly from roost to roost, airboats link four ports. Your winged wolf K1ain Borz flies where you steer it.</p></div></article>
+        <article class="zz-tile w reveal"><img src="assets/img/zazastan/orb.jpg" alt="Two critters throw energy at each other at night" loading="lazy"><div><h3>Build your fighter</h3><p>Unlock abilities like Spiral Orb, Fireball and Blink, level your skills and spend points in the Chakra Tree.</p></div></article>
+        <article class="zz-tile reveal" style="grid-column:1/-1"><img src="assets/img/zazastan/smoke.jpg" alt="Four critters sit around a campfire at night" loading="lazy" style="object-position:50% 72%"><div><h3>Then slow down</h3><p>Fish the rivers and grill your catch, farm and trade in the villages, hit the gym or just sit by the fire.</p></div></article>
+      </div>
     </div>
 
+    <div class="zz-in zz-news">
+      <div class="zz-news__g">
+        <div>
+          <h3 class="zz-h">Still growing</h3>
+          <p class="zz-news__note">Zazastan is in development. The beta is by invitation, so expect bugs and frequent updates.</p>
+          <a class="btn btn--solid" href="downloads.html">Downloads</a>
+        </div>
+        <ul>
+          <li><b>0.56</b><div><h3>Companions and Chakra Tree</h3><p>Two new companions: Sira Borz, a fast grey wolf, and Grizzly from 1090, a bear with two chests. Seven chakras to level up.</p></div></li>
+          <li><b>0.55</b><div><h3>Map legend</h3><p>Sort every place and shop by island or by type.</p></div></li>
+          <li><b>0.52</b><div><h3>Fog and fonts</h3><p>Denser fog and more clouds on the world map, and a new death screen.</p></div></li>
+          <li><b>0.51</b><div><h3>The islands get names</h3><p>From Old Zazastan in the north-west to Zazayevs Rift in the east.</p></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="work work--more">
     <div class="work__more reveal">
       <div class="work__more-text">
         <p><b class="work__soon">More soon.</b> New projects are in the works.</p>
@@ -119,10 +167,10 @@
 </footer>
 <div class="grain" aria-hidden="true"></div>
 <script src="assets/js/main.js?v=8d80fd9"></script>
-<script src="assets/js/root86.js?v=8d80fd9"></script>
+<script src="assets/js/projects.js?v=z2"></script>
 <script src="assets/js/realm.js?v=8d80fd9"></script>
 <script src="assets/js/intro-space.js?v=8d80fd9"></script>
 <script src="assets/js/cursor.js?v=8d80fd9"></script>
-<script src="assets/js/mascot.js?v=8d80fd9"></script>
+<script src="assets/js/mascot.js?v=z2"></script>
 </body>
 </html>

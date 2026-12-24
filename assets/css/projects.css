@@ -1,0 +1,128 @@
+/* RAR86G projects: Raw Launcher + Zazastan */
+.work{position:relative;padding:calc(var(--nav-h) + 10vh) clamp(20px,6vw,96px) 12vh;max-width:1560px;margin:0 auto}
+.work__head{margin-bottom:9vh}
+.work__title{font-family:var(--f-display);text-transform:uppercase;font-size:clamp(36px,5vw,76px);line-height:.95;font-weight:600}
+.work__title span{color:transparent;-webkit-text-stroke:1px var(--washi)}
+.btn--solid{background:var(--hanko);border-color:var(--hanko);color:var(--washi)}
+.btn--solid:hover{background:var(--washi);border-color:var(--washi);color:var(--void)}
+.actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.lead{font-size:clamp(16px,1.3vw,19px);color:rgba(242,239,232,.8);max-width:58ch}
+
+/* ---------- RAW LAUNCHER ---------- */
+.lx{scroll-margin-top:calc(var(--nav-h) + 24px)}
+.lx__top{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(28px,6vw,96px);align-items:end;margin-bottom:6vh}
+.lx__name{display:flex;align-items:center;gap:clamp(16px,2vw,30px);font-family:var(--f-display);text-transform:uppercase;font-weight:700;font-size:clamp(44px,7.2vw,116px);line-height:.86}
+.lx__name img{width:clamp(72px,10.5vw,170px);height:auto;flex:none}
+.lx__info .lead{margin-bottom:26px}
+.lx__stage{position:relative}
+.lx__stage::before{content:"";position:absolute;inset:6% -4% -6%;background:radial-gradient(closest-side,rgba(200,34,27,.34),transparent);pointer-events:none}
+.lx__tabs{position:relative;display:flex;gap:2px;margin-bottom:-1px;overflow-x:auto;scrollbar-width:none}
+.lx__tabs button{flex:none;font-family:var(--f-display);font-weight:600;font-size:15px;color:rgba(242,239,232,.62);background:var(--sumi);border:1px solid var(--line);padding:12px 22px;min-height:46px;cursor:pointer;transition:background .3s,color .3s}
+.lx__tabs button:hover{color:var(--washi)}
+.lx__tabs button[aria-selected=true]{background:var(--hanko);border-color:var(--hanko);color:var(--washi)}
+.lx__win{position:relative;aspect-ratio:1320/800;border:1px solid rgba(242,239,232,.18);overflow:hidden;background:#000;box-shadow:0 50px 120px -40px #000}
+.lx__win img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s var(--ease)}
+.lx__win img.on{opacity:1}
+.lx__cap{position:relative;margin-top:16px;color:rgba(242,239,232,.7);font-size:15px;min-height:3.2em;max-width:70ch}
+.lx__facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,64px);margin-top:7vh;border-top:1px solid var(--line);padding-top:32px}
+.lx__facts h3,.zz-news li h3{font-family:var(--f-display);font-size:22px;font-weight:600;line-height:1.2;margin-bottom:8px}
+.lx__facts p{color:rgba(242,239,232,.66);font-size:15px}
+@media (max-width:900px){.lx__top{grid-template-columns:1fr}.lx__facts{grid-template-columns:1fr}}
+
+/* ---------- ZAZASTAN ---------- */
+.zz{position:relative;overflow:hidden}
+.zz-hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;isolation:isolate;overflow:hidden}
+.zz-hero__art{position:absolute;inset:0;z-index:-1}
+.zz-hero__art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:zzFade 28s linear infinite}
+.zz-hero__art img:nth-child(1){animation-delay:-1.4s}
+.zz-hero__art img:nth-child(2){animation-delay:5.6s}
+.zz-hero__art img:nth-child(3){animation-delay:12.6s}
+.zz-hero__art img:nth-child(4){animation-delay:19.6s}
+@keyframes zzFade{0%{opacity:0;transform:scale(1.02)}5%{opacity:1}25%{opacity:1}30%{opacity:0;transform:scale(1.09)}100%{opacity:0}}
+.zz-hero__art::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,var(--void) 0,rgba(3,3,3,0) 20%),linear-gradient(0deg,var(--void) 2%,rgba(3,3,3,.72) 26%,rgba(3,3,3,0) 62%),linear-gradient(90deg,rgba(3,3,3,.62),rgba(3,3,3,0) 58%)}
+.zz-hero__in{width:100%;max-width:1560px;margin:0 auto;padding:calc(var(--nav-h) + 24px) clamp(20px,6vw,96px) 9vh}
+.zz-hero__in h2{line-height:0;margin:0 0 22px}
+.zz-hero__logo{width:min(720px,100%);height:auto;margin-left:-1.2%;filter:drop-shadow(0 10px 30px rgba(0,0,0,.55))}
+.zz-hero .lead{color:var(--washi);margin-bottom:28px;text-shadow:0 1px 14px rgba(0,0,0,.8)}
+.zz-in{max-width:1560px;margin:0 auto;padding:11vh clamp(20px,6vw,96px)}
+.zz-h{font-family:var(--f-display);font-weight:600;font-size:clamp(32px,4.2vw,62px);line-height:1;margin-bottom:16px;text-wrap:balance}
+
+.zz-world{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.zz-map{position:relative;aspect-ratio:1}
+.zz-map>img{width:100%;height:100%;filter:drop-shadow(0 0 34px rgba(120,170,220,.2))}
+.zz-pin{position:absolute;width:32px;height:32px;margin:-16px 0 0 -16px;background:none;border:0;cursor:pointer;padding:0}
+.zz-pin::before{content:"";position:absolute;inset:9px;background:var(--washi);border:2px solid #000;transform:rotate(45deg);transition:transform .3s var(--ease),background .2s}
+.zz-pin:hover::before,.zz-pin:focus-visible::before{transform:rotate(45deg) scale(1.35)}
+.zz-pin.on{z-index:2}
+.zz-pin.on::before{background:var(--signal);transform:rotate(45deg) scale(1.6)}
+.zz-pin span{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);font-family:var(--f-display);font-weight:600;font-size:14px;line-height:1.2;white-space:nowrap;background:var(--void);color:var(--washi);padding:4px 9px;opacity:0;pointer-events:none;transition:opacity .2s}
+.zz-pin:hover span,.zz-pin.on span{opacity:1}
+.zz-pin.flip span{left:auto;right:0;transform:none}
+.zz-place{margin-top:30px}
+.zz-place__pic{aspect-ratio:16/9;width:100%;object-fit:cover;background:var(--sumi)}
+.zz-place__row{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-top:18px}
+.zz-place h4{font-family:var(--f-display);font-size:28px;font-weight:600;line-height:1.1}
+.zz-place small{display:block;color:var(--signal);font-size:14px;margin-top:4px}
+.zz-place p{color:rgba(242,239,232,.72);margin-top:10px;min-height:4.8em}
+.zz-step{display:flex;gap:2px;flex:none}
+.zz-step button{width:46px;height:46px;background:var(--sumi);border:1px solid var(--line);color:var(--washi);font-size:18px;cursor:pointer;transition:background .2s}
+.zz-step button:hover{background:var(--hanko)}
+@media (max-width:980px){.zz-world{grid-template-columns:1fr}.zz-place p{min-height:0}}
+@media (max-width:560px){.zz-pin{width:26px;height:26px;margin:-13px 0 0 -13px}.zz-pin::before{inset:8px}}
+
+.zz-play{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:40px}
+.zz-tile{position:relative;grid-column:span 2;min-height:clamp(320px,34vw,520px);overflow:hidden;display:flex;align-items:flex-end;isolation:isolate}
+.zz-tile.w{grid-column:span 4}
+.zz-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.4s var(--ease)}
+.zz-tile:hover img{transform:scale(1.05)}
+.zz-tile::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(3,3,3,.94),rgba(3,3,3,.55) 34%,transparent 68%)}
+.zz-tile div{padding:clamp(20px,2.2vw,34px)}
+.zz-tile h3{font-family:var(--f-display);font-weight:600;font-size:clamp(22px,2vw,30px);line-height:1.1;margin-bottom:8px}
+.zz-tile p{font-size:15px;color:rgba(242,239,232,.84);max-width:52ch}
+@media (max-width:900px){.zz-tile,.zz-tile.w{grid-column:1/-1;min-height:min(92vw,440px)}}
+
+.zz-news__g>div>.zz-h{margin-bottom:18px}
+.zz-news{border-top:1px solid var(--line);padding-top:0;padding-bottom:12vh}
+.zz-news__g{display:grid;grid-template-columns:1fr 1.6fr;gap:clamp(28px,6vw,96px);padding-top:9vh}
+.zz-news ul{list-style:none}
+.zz-news li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:20px;padding:22px 0;border-bottom:1px solid var(--line)}
+.zz-news li:first-child{padding-top:0}
+.zz-news b{font-family:var(--f-display);font-size:22px;line-height:1.2;color:var(--signal)}
+.zz-news li p{color:rgba(242,239,232,.68);font-size:15px}
+.zz-news__note{color:rgba(242,239,232,.68);margin-bottom:28px;max-width:46ch}
+@media (max-width:900px){.zz-news__g{grid-template-columns:1fr}}
+
+:where(.btn,.lx__tabs button,.zz-pin,.zz-step button,.nav a):focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.zz-hero__art img{animation:none}.zz-hero__art img:first-child{opacity:1}}
+
+/* download rows on phones: text on top, button below */
+@media (max-width:600px){
+  .dl__item{grid-template-columns:32px minmax(0,1fr);gap:10px 12px;align-items:start}
+  .dl__item .dl__idx{padding-top:5px}
+  .dl__item .dl__meta{display:none}
+  .dl__item .btn{grid-column:2;justify-self:start;margin-top:8px}
+}
+
+/* ---------- MORE SOON + 3D mascot ---------- */
+.work__more{margin-top:8vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:24px;border:1px dashed var(--line);padding:28px 32px}
+.work__more p{color:rgba(242,239,232,.65)}
+.work__more-text{display:flex;flex-direction:column;align-items:flex-start;gap:24px}
+
+/* "More soon." 3D mascot (assets/js/mascot.js -> mascot-3d.js) */
+.mascot{position:relative;height:clamp(300px,34vw,460px);min-width:0;
+  background:radial-gradient(ellipse 60% 55% at 50% 60%,rgba(200,34,27,.13),transparent 70%)}
+.mascot canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .8s var(--ease)}
+.mascot.mascot--on canvas{opacity:1}
+.mascot--off{display:none}
+.work__more:has(.mascot--off){grid-template-columns:1fr}
+.mascot__tag{position:absolute;left:0;bottom:0;z-index:1;font-family:var(--f-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--stone);pointer-events:none}
+.mascot__tag::before{content:"";display:inline-block;width:6px;height:6px;background:var(--signal);margin-right:8px;vertical-align:1px;animation:mascotBlink 1.2s steps(2,start) infinite}
+@keyframes mascotBlink{to{visibility:hidden}}
+@media (max-width:900px){
+  .work__more{grid-template-columns:1fr;padding:24px 20px}
+  .mascot{height:min(92vw,380px)}
+}
+@media (prefers-reduced-motion:reduce){.mascot__tag::before{animation:none}}
+.work--more{padding-top:0}
+.work--more .work__more{margin-top:0}
