@@ -24,4 +24,5 @@ Statische Seite, kein Build-Schritt nötig.
 ## Inhalte ändern
 - Projekte: `#launcher` und `#zazastan` in `index.html`.
 - Downloads: in `downloads.html` ein `<li class="dl__item">` kopieren, Datei in `assets/downloads/` legen und `href` setzen.
+- Launcher-Download: Installer als Release-Datei in diesem Repo (Tag `raw-launcher-<version>`), Link und Version in `downloads.html` anpassen.
 - Später online: Ordner einfach auf einen beliebigen Static-Host hochladen (z. B. Netlify, Cloudflare Pages, GitHub Pages).
