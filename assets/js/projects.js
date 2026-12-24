@@ -1,0 +1,67 @@
+/* Raw Launcher tabs + Zazastan world map */
+(() => {
+  /* ---------- launcher window ---------- */
+  const caps = {
+    home: 'Home: the featured game, what you played last and what is new.',
+    zazastan: 'Zazastan: one button that installs, updates or starts the game.',
+    newsletter: 'Newsletter: every launcher change and every Zazastan update, version by version.'
+  };
+  const tabs = [...document.querySelectorAll('.lx__tabs button')], cap = document.querySelector('.lx__cap');
+  const pick = t => {
+    tabs.forEach(b => { const on = b === t; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
+    document.querySelectorAll('.lx__win img').forEach(i => i.classList.toggle('on', i.dataset.v === t.dataset.v));
+    cap.textContent = caps[t.dataset.v];
+  };
+  tabs.forEach((b, i) => {
+    b.addEventListener('click', () => pick(b));
+    b.addEventListener('keydown', e => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
+      const n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); pick(n);
+    });
+  });
+
+  /* ---------- world map: x/z are game coordinates, the map covers 1600 x 1600 ---------- */
+  const isl = { 1: 'Old Zazastan', 2: 'Za Skyreach', 3: 'Sativa Outlands', 4: 'Yartayev Gate', 5: 'Zazayevs Rift', 6: 'Arena Isle' };
+  const places = [
+    ['village', 'Zrozny', 4, 55, -7, 'The main town. General store, bakery, café, armory, blacksmith, gym and the Kaiken Blades sword shop, all around the fountain.'],
+    ['falls', 'Silver Falls', 4, 87, -172, 'The spring above Zrozny. The river starts here, runs through town and drops off the edge of the island.'],
+    ['arena', 'Zazanum Arena', 6, 306, -246, 'A stone arena on its own island. Only dragons fly here, and only from level 20.'],
+    ['katar', 'Katar Yurt', 5, 345, 140, 'A mountain village on a plateau with no road up. Take the wooden lift, then buy honey or a sniper rifle.'],
+    ['sayfstan', 'Sayfstan', 5, 593, 200, 'A dairy village at the river bend. Milk the cows, sell the milk, visit the mosque.'],
+    ['mill', 'Millstead', 5, 273, 240, 'Windmill and wheat fields below the cliffs of Katar Yurt.'],
+    ['camp', 'Lumber Camp', 5, 595, 97, 'Tents and timber on the road between the forests.'],
+    ['zaroy', 'Zaroy-Yurt', 5, 730, 232, 'A small village on the eastern edge with a wooden watchtower.'],
+    ['oakmere', 'Oakmere', 5, 579, 352, 'A quiet village in the woods, halfway down the river.'],
+    ['riverbend', 'Riverbend', 5, 258, 409, 'Farmhouses at the end of the southern road.'],
+    ['lamanstan', 'Lamanstan', 5, 628, 628, 'The southernmost village, deep in the forest.'],
+    ['brookhollow', 'Zazablanca', 3, -222, 169, 'The harbour town. Sky ships are moored at two piers over the void, and the fish market buys your catch.'],
+    ['castle', 'Oakfell Farm', 3, -379, 90, 'A farm in a mountain bowl with two grow tents and its own shop.'],
+    ['ashford', 'Ashford', 3, -522, -40, 'A village between two mountain ranges, far out west.'],
+    ['northwind', 'Zatar-Yurt', 1, -392, -462, 'Trading post and airboat port on the upper island.'],
+    ['ruins', 'Ruins of Old Zazastan', 1, -267, -465, 'What is left of the first settlement.'],
+    ['highwind', 'Highwind', 1, -12, -517, 'A mountain village above the clouds. The road from here leads to the airboat port.'],
+    ['cloudrest', 'Zanimystan', 2, 495, -382, 'Houses on a steep slope, with an armory and an airboat port.'],
+    ['skyreach', 'Skyreach Temple', 2, 610, -495, 'A blue-roofed temple on a ridge, one of the highest points in the world.'],
+    ['zvoni', 'Zvonistan', 2, 440, -540, 'A village around a church with a golden dome.']
+  ];
+  const map = document.querySelector('.zz-map'), $ = id => document.getElementById(id);
+  if (!map) return;
+  let cur = 0;
+  const pins = places.map(([, name, , x, z], i) => {
+    const b = document.createElement('button'), s = document.createElement('span');
+    b.type = 'button'; b.className = 'zz-pin' + (x > 540 ? ' flip' : ''); s.textContent = name; b.append(s);
+    b.setAttribute('aria-label', name);
+    b.style.left = (x / 1600 + .5) * 100 + '%'; b.style.top = (z / 1600 + .5) * 100 + '%';
+    b.addEventListener('click', () => go(i)); map.append(b); return b;
+  });
+  function go(i) {
+    cur = (i + places.length) % places.length;
+    const [key, name, k, , , text] = places[cur];
+    pins.forEach((p, j) => { p.classList.toggle('on', j === cur); p.setAttribute('aria-pressed', j === cur); });
+    $('zzPic').src = `assets/img/zazastan/places/${key}.jpg`; $('zzPic').alt = name + ' in Zazastan';
+    $('zzName').textContent = name; $('zzIsle').textContent = isl[k]; $('zzText').textContent = text;
+  }
+  $('zzPrev').addEventListener('click', () => go(cur - 1));
+  $('zzNext').addEventListener('click', () => go(cur + 1));
+  go(0);
+})();

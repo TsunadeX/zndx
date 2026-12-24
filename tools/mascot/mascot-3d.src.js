@@ -104,7 +104,7 @@ function buildCreature(stage, planeSolid, planeWire) {
   const glow = new PointLight(C.signal, 1.6, 2.2, 1.5); glow.position.set(0, 0.62, 0.62); rig.add(glow);
 
   const lines = [];
-  const toks = ['const', 'let', 'fn', 'void', 'root86', '=>', '{', '}', '0x86', 'await', 'relay', 'mtls', 'ed25519', 'if', 'return', '//todo', 'ship()', 'build', 'agent', 'scan', 'realm', 'summon()'];
+  const toks = ['const', 'let', 'fn', 'void', 'zazastan', '=>', '{', '}', '0x86', 'await', 'relay', 'mtls', 'ed25519', 'if', 'return', '//todo', 'ship()', 'build', 'agent', 'scan', 'realm', 'summon()'];
   const newLine = () => { let s = '  '.repeat((Math.random() * 3) | 0); const n = 2 + ((Math.random() * 4) | 0); for (let i = 0; i < n; i++) s += rnd(toks) + ' '; return { s, red: Math.random() < 0.25 }; };
   for (let i = 0; i < 11; i++) lines.push(newLine());
   let typed = 0;
