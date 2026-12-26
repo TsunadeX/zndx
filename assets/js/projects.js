@@ -26,6 +26,7 @@
   const places = [
     ['village', 'Zrozny', 4, 55, -7, 'The main town. General store, bakery, café, armory, blacksmith, gym and the Kaiken Blades sword shop, all around the fountain.'],
     ['falls', 'Silver Falls', 4, 87, -172, 'The spring above Zrozny. The river starts here, runs through town and drops off the edge of the island.'],
+    ['voidspring', 'Void Spring', 4, -4, 50, 'A stream leaves the rocks, turns two water wheels and drops into the void. There is a campfire and a log to sit on.'],
     ['cowfarm', 'Yartayev Cow Farm', 4, 38, 88, 'A pasture at the southern tip of the island. Eight cows, a hay shelter and all the milk you can carry.'],
     ['arena', 'Zazanum Arena', 6, 306, -246, 'A stone arena on its own island. Only dragons fly here, and only from level 20.'],
     ['katar', 'Katar Yurt', 5, 345, 140, 'A mountain village on a plateau with no road up. Take the wooden lift, then buy honey or a sniper rifle.'],
@@ -61,7 +62,7 @@
     cur = (i + places.length) % places.length;
     const [key, name, k, , , text] = places[cur];
     pins.forEach((p, j) => { p.classList.toggle('on', j === cur); p.setAttribute('aria-pressed', j === cur); });
-    $('zzPic').src = `assets/img/zazastan/places/${key}.jpg`; $('zzPic').alt = name + ' in Zazastan';
+    $('zzPic').src = `assets/img/zazastan/places/${key}.jpg?v=73`; $('zzPic').alt = name + ' in Zazastan';
     $('zzName').textContent = name; $('zzIsle').textContent = isl[k]; $('zzText').textContent = text;
   }
   $('zzPrev').addEventListener('click', () => go(cur - 1));
