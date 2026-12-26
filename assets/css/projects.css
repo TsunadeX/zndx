@@ -124,5 +124,8 @@
   .mascot{height:min(92vw,380px)}
 }
 @media (prefers-reduced-motion:reduce){.mascot__tag::before{animation:none}}
+.work#projects{padding-bottom:0}
+.work#projects .work__head{margin-bottom:4vh}
+.work--launcher{padding-top:4vh}
 .work--more{padding-top:0}
 .work--more .work__more{margin-top:0}

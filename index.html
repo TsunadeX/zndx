@@ -11,8 +11,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=8d80fd9">
-<link rel="stylesheet" href="assets/css/projects.css?v=z2">
+<link rel="stylesheet" href="assets/css/style.css?v=z3">
+<link rel="stylesheet" href="assets/css/projects.css?v=z3">
 </head>
 <body class="is-loading" id="top">
 
@@ -24,8 +24,8 @@
   <button class="nav__toggle" aria-label="Menu"><span></span><span></span></button>
   <ul class="nav__links">
     <li><a href="#top">Start</a></li>
-    <li><a href="#launcher">Raw Launcher</a></li>
     <li><a href="#zazastan">Zazastan</a></li>
+    <li><a href="#launcher">Raw Launcher</a></li>
     <li><a href="stack.html">Stack</a></li>
     <li><a class="nav__cta" href="downloads.html">Downloads</a></li>
   </ul>
@@ -59,34 +59,6 @@
 
   <section class="work" id="projects">
     <div class="work__head"><h2 class="work__title">Selected <span>projects</span></h2></div>
-
-    <div class="lx" id="launcher" data-nav>
-      <div class="lx__top">
-        <h3 class="lx__name reveal"><img src="assets/img/seal.svg" alt="">Raw<br>Launcher</h3>
-        <div class="lx__info reveal" data-delay=".12">
-          <p class="lead">The way into the RAR86G Realm. Raw Launcher installs Zazastan, keeps it up to date and starts it with one click.</p>
-          <div class="actions"><a class="btn btn--solid" href="downloads.html">Get Raw Launcher</a><a class="btn" href="#zazastan">See Zazastan</a></div>
-        </div>
-      </div>
-      <div class="lx__stage reveal">
-        <div class="lx__tabs" role="tablist" aria-label="Launcher screens">
-          <button type="button" role="tab" data-v="home" aria-selected="true">Home</button>
-          <button type="button" role="tab" data-v="zazastan" aria-selected="false" tabindex="-1">Zazastan</button>
-          <button type="button" role="tab" data-v="newsletter" aria-selected="false" tabindex="-1">Newsletter</button>
-        </div>
-        <div class="lx__win">
-          <img class="on" data-v="home" src="assets/img/launcher/home.jpg" alt="Raw Launcher home screen with the RAR86G crew in a night stadium">
-          <img data-v="zazastan" src="assets/img/launcher/zazastan.jpg" alt="Zazastan page in Raw Launcher with a red Play button">
-          <img data-v="newsletter" src="assets/img/launcher/newsletter.jpg" alt="Newsletter page in Raw Launcher with the changelog">
-        </div>
-        <p class="lx__cap" aria-live="polite">Home: the featured game, what you played last and what is new.</p>
-      </div>
-      <div class="lx__facts">
-        <div class="reveal"><h3>Closed beta</h3><p>Anyone can install the launcher. To download Zazastan, you need an invitation from RAR86G.</p></div>
-        <div class="reveal" data-delay=".08"><h3>Always the latest version</h3><p>The launcher checks for a new version and shows an Update button when there is one.</p></div>
-        <div class="reveal" data-delay=".16"><h3>Notes for every update</h3><p>Read what changed in the launcher and the game before you jump in.</p></div>
-      </div>
-    </div>
   </section>
 
   <section class="zz" id="zazastan" data-nav>
@@ -97,7 +69,7 @@
       <div class="zz-hero__in">
         <h2><img class="zz-hero__logo" src="assets/img/zazastan/logo.svg" alt="Zazastan"></h2>
         <p class="lead">Multiplayer survival on floating islands high above the void. Ride dragons, fight with katanas and guns, and end the night at the campfire with your friends.</p>
-        <div class="actions"><a class="btn btn--solid" href="downloads.html">Play with Raw Launcher</a><a class="btn" href="#zz-world">Explore the world</a></div>
+        <div class="actions"><a class="btn btn--solid" href="#launcher">Play with Raw Launcher</a><a class="btn" href="#zz-world">Explore the world</a></div>
       </div>
     </div>
 
@@ -136,11 +108,43 @@
           <a class="btn btn--solid" href="downloads.html">Downloads</a>
         </div>
         <ul>
-          <li><b>0.56</b><div><h3>Companions and Chakra Tree</h3><p>Two new companions: Sira Borz, a fast grey wolf, and Grizzly from 1090, a bear with two chests. Seven chakras to level up.</p></div></li>
-          <li><b>0.55</b><div><h3>Map legend</h3><p>Sort every place and shop by island or by type.</p></div></li>
-          <li><b>0.52</b><div><h3>Fog and fonts</h3><p>Denser fog and more clouds on the world map, and a new death screen.</p></div></li>
-          <li><b>0.51</b><div><h3>The islands get names</h3><p>From Old Zazastan in the north-west to Zazayevs Rift in the east.</p></div></li>
+          <li><b>0.68</b><div><h3>New loading screen</h3><p>A black RAR86G intro, clearer loading text and tall pines around the Triceps gym in Zrozny.</p></div></li>
+          <li><b>0.67</b><div><h3>Cow farm and town squares</h3><p>Milk eight cows at the new Yartayev Cow Farm. Zazablanca grows by a third ring of houses, and Zvonistan gets a paved square.</p></div></li>
+          <li><b>0.66</b><div><h3>Daymokh Temple</h3><p>A round temple with a glass dome and violet windows, plus a samurai store and a smithy in Daymokh.</p></div></li>
+          <li><b>0.57</b><div><h3>Host your own world</h3><p>Create a world with its own name, start time and weather, then invite your friends.</p></div></li>
         </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="work work--launcher">
+    <div class="lx" id="launcher" data-nav>
+      <div class="lx__top">
+        <h3 class="lx__name reveal"><img src="assets/img/seal.svg" alt="">Raw<br>Launcher</h3>
+        <div class="lx__info reveal" data-delay=".12">
+          <p class="lead">The way into the RAR86G Realm. Raw Launcher installs Zazastan, keeps it up to date and starts it with one click.</p>
+          <div class="actions"><a class="btn btn--solid" href="downloads.html">Get Raw Launcher</a><a class="btn" href="#zazastan">Back to Zazastan</a></div>
+        </div>
+      </div>
+      <div class="lx__stage reveal">
+        <div class="lx__tabs" role="tablist" aria-label="Launcher screens">
+          <button type="button" role="tab" data-v="home" aria-selected="true">Home</button>
+          <button type="button" role="tab" data-v="zazastan" aria-selected="false" tabindex="-1">Zazastan</button>
+          <button type="button" role="tab" data-v="newsletter" aria-selected="false" tabindex="-1">Newsletter</button>
+          <button type="button" role="tab" data-v="login" aria-selected="false" tabindex="-1">Login</button>
+        </div>
+        <div class="lx__win">
+          <img class="on" data-v="home" src="assets/img/launcher/home.jpg" alt="Raw Launcher home screen with the RAR86G crew in a night stadium">
+          <img data-v="zazastan" src="assets/img/launcher/zazastan.jpg" alt="Zazastan page in Raw Launcher with a red Play button">
+          <img data-v="newsletter" src="assets/img/launcher/newsletter.jpg" alt="Newsletter page in Raw Launcher with the changelog">
+          <img data-v="login" src="assets/img/launcher/login.jpg" alt="Login screen in Raw Launcher with a campfire scene from Zazastan">
+        </div>
+        <p class="lx__cap" aria-live="polite">Home: the featured game, what you played last and what is new.</p>
+      </div>
+      <div class="lx__facts">
+        <div class="reveal"><h3>Closed beta</h3><p>Anyone can install the launcher. To download Zazastan, you need an invitation from RAR86G.</p></div>
+        <div class="reveal" data-delay=".08"><h3>Always the latest version</h3><p>The launcher checks for a new version and shows an Update button when there is one.</p></div>
+        <div class="reveal" data-delay=".16"><h3>Notes for every update</h3><p>Read what changed in the launcher and the game before you jump in.</p></div>
       </div>
     </div>
   </section>
@@ -167,7 +171,7 @@
 </footer>
 <div class="grain" aria-hidden="true"></div>
 <script src="assets/js/main.js?v=8d80fd9"></script>
-<script src="assets/js/projects.js?v=z2"></script>
+<script src="assets/js/projects.js?v=z3"></script>
 <script src="assets/js/realm.js?v=8d80fd9"></script>
 <script src="assets/js/intro-space.js?v=8d80fd9"></script>
 <script src="assets/js/cursor.js?v=8d80fd9"></script>
