@@ -193,7 +193,9 @@ body.is-loading .nav{opacity:0;transform:translateY(-100%)}
 .dl__filters button.active,.dl__filters button:hover{color:var(--washi);border-color:var(--washi)}
 .dl__list{list-style:none;border-top:1px solid var(--line)}
 .dl__item{display:grid;grid-template-columns:48px minmax(0,1fr) 110px 100px 70px auto;gap:20px;align-items:center;padding:26px 0;border-bottom:1px solid var(--line);position:relative;transition:padding .4s var(--ease)}
-.dl__item::before{content:"";position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,rgba(255,74,61,.08),transparent);transition:width .5s var(--ease)}
+.dl__item::before{content:"";position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,rgba(255,74,61,.08),transparent);transition:width .5s var(--ease);pointer-events:none}
+/* the hover glow must stay behind the row, otherwise it covers the download button */
+.dl__item > *{position:relative;z-index:1}
 .dl__item:hover::before{width:100%}
 .dl__item:hover{padding-left:12px}
 .dl__idx{font-family:var(--f-mono);font-size:12px;color:var(--signal)}

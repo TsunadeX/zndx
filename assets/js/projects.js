@@ -4,7 +4,8 @@
   const caps = {
     home: 'Home: the featured game, what you played last and what is new.',
     zazastan: 'Zazastan: one button that installs, updates or starts the game.',
-    newsletter: 'Newsletter: every launcher change and every Zazastan update, version by version.'
+    newsletter: 'Newsletter: every launcher change and every Zazastan update, version by version.',
+    login: 'Login: create an account on your PC. Your username becomes your display name in the game.'
   };
   const tabs = [...document.querySelectorAll('.lx__tabs button')], cap = document.querySelector('.lx__cap');
   const pick = t => {
@@ -25,6 +26,7 @@
   const places = [
     ['village', 'Zrozny', 4, 55, -7, 'The main town. General store, bakery, café, armory, blacksmith, gym and the Kaiken Blades sword shop, all around the fountain.'],
     ['falls', 'Silver Falls', 4, 87, -172, 'The spring above Zrozny. The river starts here, runs through town and drops off the edge of the island.'],
+    ['cowfarm', 'Yartayev Cow Farm', 4, 38, 88, 'A pasture at the southern tip of the island. Eight cows, a hay shelter and all the milk you can carry.'],
     ['arena', 'Zazanum Arena', 6, 306, -246, 'A stone arena on its own island. Only dragons fly here, and only from level 20.'],
     ['katar', 'Katar Yurt', 5, 345, 140, 'A mountain village on a plateau with no road up. Take the wooden lift, then buy honey or a sniper rifle.'],
     ['sayfstan', 'Sayfstan', 5, 593, 200, 'A dairy village at the river bend. Milk the cows, sell the milk, visit the mosque.'],
@@ -34,15 +36,16 @@
     ['oakmere', 'Oakmere', 5, 579, 352, 'A quiet village in the woods, halfway down the river.'],
     ['riverbend', 'Riverbend', 5, 258, 409, 'Farmhouses at the end of the southern road.'],
     ['lamanstan', 'Lamanstan', 5, 628, 628, 'The southernmost village, deep in the forest.'],
-    ['brookhollow', 'Zazablanca', 3, -222, 169, 'The harbour town. Sky ships are moored at two piers over the void, and the fish market buys your catch.'],
+    ['brookhollow', 'Zazablanca', 3, -222, 169, 'The harbour town. Three rings of houses around a paved square, sky ships at two piers over the void, and a fish market that buys your catch.'],
     ['castle', 'Oakfell Farm', 3, -379, 90, 'A farm in a mountain bowl with two grow tents and its own shop.'],
     ['ashford', 'Ashford', 3, -522, -40, 'A village between two mountain ranges, far out west.'],
-    ['northwind', 'Zatar-Yurt', 1, -392, -462, 'Trading post and airboat port on the upper island.'],
-    ['ruins', 'Ruins of Old Zazastan', 1, -267, -465, 'What is left of the first settlement.'],
-    ['highwind', 'Highwind', 1, -12, -517, 'A mountain village above the clouds. The road from here leads to the airboat port.'],
-    ['cloudrest', 'Zanimystan', 2, 495, -382, 'Houses on a steep slope, with an armory and an airboat port.'],
-    ['skyreach', 'Skyreach Temple', 2, 610, -495, 'A blue-roofed temple on a ridge, one of the highest points in the world.'],
-    ['zvoni', 'Zvonistan', 2, 440, -540, 'A village around a church with a golden dome.']
+    ['northwind', 'Zatar-Yurt', 1, -392, -462, 'A trading town with a statue on the square, a wheat farm and a forge. The north quarter has a café, a GreenDream shop and the Samurai House.'],
+    ['ruins', 'Old Zazastan Farm', 1, -267, -465, 'Two grow houses, a big outdoor field and three farmhouses, where the ruins of the first settlement used to be.'],
+    ['mines', 'Zazastan Mines', 1, -226, -633, 'North Mine and South Mine face each other across the valley. Dig for iron, coal and gold while ore buckets ride the ropeways overhead.'],
+    ['daymokh', 'Daymokh', 1, 50, -545, 'The biggest town on the upper island, with a general store, a samurai store and a smithy. A path leads north to a temple with a glass dome.'],
+    ['cloudrest', 'Zanimystan', 2, 495, -382, 'A village around a paved square with a fountain, a bronze statue and market stalls. It also has an armory and an airboat port.'],
+    ['skyreach', 'Skyreach Temple', 2, 610, -495, 'A pale temple with stone horns, spires and glowing crystals, on one of the highest ridges in the world.'],
+    ['zvoni', 'Zvonistan', 2, 440, -540, 'A paved path climbs from the fountain square to a church with a golden dome. The village grows tobacco.']
   ];
   const map = document.querySelector('.zz-map'), $ = id => document.getElementById(id);
   if (!map) return;
