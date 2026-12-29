@@ -46,7 +46,7 @@
     ['daymokh', 'Daymokh', 1, 50, -545, 'The biggest town on the upper island, with a general store, a samurai store and a smithy. A path leads north to a temple with a glass dome.'],
     ['cloudrest', 'Zanimystan', 2, 495, -382, 'A village around a paved square with a fountain, a bronze statue and market stalls. It also has an armory and an airboat port.'],
     ['skyreach', 'Skyreach Temple', 2, 610, -495, 'A pale temple with stone horns, spires and glowing crystals, on one of the highest ridges in the world.'],
-    ['zvoni', 'Zvonistan', 2, 440, -540, 'A paved path climbs from the fountain square to a church with a golden dome. The village grows tobacco.']
+    ['zvoni', 'Zvonistan', 2, 440, -540, 'A paved path climbs from the fountain square to the church. Stone stairs and a tunnel lead up to a waterfall, where the river ride starts.']
   ];
   const map = document.querySelector('.zz-map'), $ = id => document.getElementById(id);
   if (!map) return;
