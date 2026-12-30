@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css?v=z3">
-<link rel="stylesheet" href="assets/css/projects.css?v=z3">
+<link rel="stylesheet" href="assets/css/projects.css?v=z4">
 </head>
 <body id="top">
 
@@ -34,7 +34,7 @@
   <header class="page-head">
     <div class="eyebrow">Downloads</div>
     <h1>Down<br><span>loads</span></h1>
-    <p>Get Raw Launcher first. It installs Zazastan and keeps it up to date. The game is in closed beta, so you need an invitation to download it.</p>
+    <p>Get Raw Launcher first. It installs Zazastan and keeps it up to date. You need a Beta Tester Pass to download it. The game is in closed beta, by invitation.</p>
   </header>
   <section class="dl">
     <ul class="dl__list">
@@ -44,7 +44,7 @@
       <span class="dl__meta">EXE</span>
       <span class="dl__meta">Launcher</span>
       <span class="dl__meta">1.0.20</span>
-      <a class="btn btn--red" href="https://github.com/TsunadeX/zndx/releases/download/raw-launcher-1.0.20/Raw-Launcher-Setup-1.0.20.exe">Download ↓</a>
+      <button class="btn btn--red" type="button" aria-haspopup="dialog" data-lock="urio7NocVx+2Wb4nCiw6og==.Ir7FBKBh9HaWSu6w.3VdlnNGWv29wCHs12NKW0jRDCzrTQJmFhjn5o/czrfJdh9kQFvpX0jU+zNoO8TT34Me+jWlyERG7Z/Ztj3dyzB66KQlPXbFDtWsJxCx8uHRPRHYS9142y/6Ztzp/a0rkKmSJFCLiVDh0dVEmlzrWW+PSNNY=">Download ↓</button>
     </li>
     <li class="dl__item reveal" data-cat="game" data-delay="0.05">
       <span class="dl__idx">02</span>
@@ -65,8 +65,29 @@
     <a href="#top">Back to top ↑</a>
   </div>
 </footer>
+<div class="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle" hidden>
+  <div class="gate__box">
+    <button class="gate__x" type="button" data-gate-close aria-label="Close">×</button>
+    <h2 id="gateTitle">Raw Launcher</h2>
+    <form autocomplete="off" novalidate>
+      <div class="gate__vendor">
+        <span class="gate__label" id="gateVendorLabel">Vendor</span>
+        <button class="gate__field gate__combo" type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="gateVendors" aria-labelledby="gateVendorLabel gateVendorValue"><span id="gateVendorValue">Rar86g</span></button>
+        <ul class="gate__list" id="gateVendors" role="listbox" aria-labelledby="gateVendorLabel" hidden>
+          <li id="gateV1" role="option" aria-selected="true" data-vendor="rar86g">Rar86g</li>
+          <li id="gateV2" role="option" aria-selected="false" data-vendor="steam">Steam</li>
+        </ul>
+      </div>
+      <label class="gate__label" for="gatePass">Beta Tester Pass</label>
+      <input class="gate__field" id="gatePass" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="gateMsg">
+      <p class="gate__msg" id="gateMsg" role="status"></p>
+      <button class="btn btn--solid gate__go" type="submit">Download ↓</button>
+    </form>
+  </div>
+</div>
 <div class="grain" aria-hidden="true"></div>
 <script src="assets/js/main.js?v=8d80fd9"></script>
+<script src="assets/js/gate.js?v=1"></script>
 <script src="assets/js/cursor.js?v=8d80fd9"></script>
 </body>
 </html>

@@ -129,3 +129,35 @@
 .work--launcher{padding-top:4vh}
 .work--more{padding-top:0}
 .work--more .work__more{margin-top:0}
+
+/* ---------- download dialog: vendor + Beta Tester Pass (assets/js/gate.js) ---------- */
+button.btn{background:none;border-radius:0;cursor:pointer}
+button.btn:hover{background:var(--washi)}
+button.btn--red:hover{background:var(--signal)}
+button.btn--solid{background:var(--hanko)}
+.gate{position:fixed;inset:0;z-index:150;display:grid;place-items:center;padding:24px;background:rgba(3,3,3,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);animation:soonIn .3s ease}
+.gate[hidden]{display:none}
+.gate__box{position:relative;width:min(460px,100%);background:var(--sumi);border:1px solid var(--line);padding:40px 36px 36px;animation:soonUp .45s var(--ease)}
+.gate__box h2{font-family:var(--f-display);text-transform:uppercase;font-size:clamp(28px,4vw,40px);line-height:1;font-weight:600;margin:0 0 16px}
+.gate__box h2{padding-right:44px;margin-bottom:26px}
+.gate__x{position:absolute;top:14px;right:14px;width:44px;height:44px;background:none;border:0;color:rgba(242,239,232,.7);font:400 26px/1 var(--f-body);cursor:pointer}
+.gate__x:hover{color:var(--washi)}
+.gate__label{display:block;font-family:var(--f-body);font-size:14px;color:rgba(242,239,232,.75);margin-bottom:8px}
+.gate__vendor{position:relative;margin-bottom:20px}
+.gate__field{display:flex;align-items:center;justify-content:space-between;width:100%;height:48px;padding:0 14px;background:var(--void);border:1px solid rgba(242,239,232,.28);border-radius:0;color:var(--washi);font:400 16px/1 var(--f-body);text-align:left}
+.gate__field:hover{border-color:rgba(242,239,232,.5)}
+.gate__field:focus-visible,.gate__x:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
+.gate__field:disabled{opacity:.4}
+.gate__field[aria-invalid="true"]{border-color:var(--signal)}
+.gate__combo{cursor:pointer}
+.gate__combo::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.gate__combo[aria-expanded="true"]::after{transform:translateY(2px) rotate(225deg)}
+.gate__list{position:absolute;z-index:2;left:0;right:0;top:100%;margin-top:4px;list-style:none;background:var(--ink);border:1px solid rgba(242,239,232,.28)}
+.gate__list[hidden]{display:none}
+.gate__list li{padding:13px 14px;font-size:16px;line-height:1.3;cursor:pointer}
+.gate__list li.on{background:var(--hanko)}
+.gate .gate__msg{min-height:24px;margin:10px 0 14px;font-size:14px;line-height:24px;color:rgba(242,239,232,.75)}
+.gate .gate__msg.bad{color:var(--signal)}
+.gate__go{width:100%;justify-content:center}
+.gate__go:disabled{opacity:.35;pointer-events:none}
+@media(max-width:480px){.gate__box{padding:32px 20px 24px}}
