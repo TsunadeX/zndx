@@ -1,11 +1,12 @@
-/* Raw Launcher tabs + Zazastan world map */
+/* Raw Launcher tabs + RAZE champions + Zazastan world map */
 (() => {
   /* ---------- launcher window ---------- */
   const caps = {
-    home: 'Home: the featured game, what you played last and what is new.',
+    home: 'Home: your games, what you played last and what is new.',
+    raze: 'RAZE: install it once, then one button updates or starts the game.',
     zazastan: 'Zazastan: one button that installs, updates or starts the game.',
-    newsletter: 'Newsletter: every launcher change and every Zazastan update, version by version.',
-    login: 'Login: create an account on your PC. Your username becomes your display name in the game.'
+    newsletter: 'Newsletter: every launcher change and every game update, version by version.',
+    login: 'Login: create an account on your PC. Your username becomes your display name in the games.'
   };
   const tabs = [...document.querySelectorAll('.lx__tabs button')], cap = document.querySelector('.lx__cap');
   const pick = t => {
@@ -20,6 +21,13 @@
       const n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); pick(n);
     });
   });
+
+  /* ---------- RAZE champions ---------- */
+  const champs = [...document.querySelectorAll('.rz-champs button')], put = (id, t) => { document.getElementById(id).textContent = t; };
+  champs.forEach(b => b.addEventListener('click', () => {
+    champs.forEach(x => x.setAttribute('aria-pressed', x === b));
+    put('rzName', b.textContent); put('rzGun', b.dataset.gun); put('rzUltra', b.dataset.ultra); put('rzText', b.dataset.text);
+  }));
 
   /* ---------- world map: x/z are game coordinates, the map covers 1600 x 1600 ---------- */
   const isl = { 1: 'Old Zazastan', 2: 'Za Skyreach', 3: 'Sativa Outlands', 4: 'Yartayev Gate', 5: 'Zazayevs Rift', 6: 'Arena Isle' };

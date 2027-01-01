@@ -161,3 +161,29 @@ button.btn--solid{background:var(--hanko)}
 .gate__go{width:100%;justify-content:center}
 .gate__go:disabled{opacity:.35;pointer-events:none}
 @media(max-width:480px){.gate__box{padding:32px 20px 24px}}
+
+/* ---------- RAZE ---------- */
+.rz-logo{width:min(620px,100%);height:auto;filter:drop-shadow(0 10px 30px rgba(0,0,0,.55))}
+.rz-new{display:inline-block;margin-bottom:18px;padding:6px 14px;background:var(--hanko);color:var(--washi);font-family:var(--f-display);font-weight:600;font-size:15px}
+.rz-pick{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);margin-top:40px;align-items:start}
+.rz-champs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.rz-champs button{position:relative;display:block;width:100%;padding:0;border:0;background:var(--sumi);cursor:pointer;overflow:hidden;color:var(--washi)}
+.rz-champs img{display:block;width:100%;aspect-ratio:1;object-fit:cover;filter:saturate(.55) brightness(.62);transition:filter .35s,transform .6s var(--ease)}
+.rz-champs span{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;text-align:left;font-family:var(--f-display);font-weight:600;font-size:clamp(13px,1.1vw,17px);line-height:1.1;background:linear-gradient(0deg,rgba(3,3,3,.85),transparent)}
+.rz-champs button:hover img,.rz-champs button[aria-pressed=true] img{filter:none}
+.rz-champs button:hover img{transform:scale(1.04)}
+.rz-champs button[aria-pressed=true]::after{content:"";position:absolute;inset:0;border:3px solid var(--hanko);pointer-events:none}
+.rz-champs button:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+.rz-info h4{font-family:var(--f-display);font-weight:600;font-size:clamp(32px,3.6vw,54px);line-height:1;margin-bottom:22px}
+.rz-info dl{margin:0 0 20px;display:grid;gap:12px}
+.rz-info dl div{display:flex;justify-content:space-between;gap:18px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.rz-info dt{color:rgba(242,239,232,.62)}.rz-info dd{margin:0;font-weight:600;text-align:right}
+.rz-info p{color:rgba(242,239,232,.84);min-height:4.6em}
+.rz-note{margin-top:22px}
+.rz-maps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:32px}
+.rz-maps figure{position:relative;margin:0;overflow:hidden}
+.rz-maps img{display:block;width:100%;aspect-ratio:5/3;object-fit:cover;transition:transform 1.2s var(--ease)}
+.rz-maps figure:hover img{transform:scale(1.05)}
+.rz-maps figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 14px 11px;font-family:var(--f-display);font-weight:600;font-size:17px;background:linear-gradient(0deg,rgba(3,3,3,.88),transparent)}
+@media (max-width:900px){.rz-pick{grid-template-columns:1fr}.rz-info{order:-1}.rz-info p{min-height:3.2em}.rz-maps{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.rz-champs{grid-template-columns:repeat(3,minmax(0,1fr))}.rz-champs span{font-size:13px;padding:18px 8px 6px}.rz-maps figcaption{font-size:14px;padding:24px 10px 8px}}
